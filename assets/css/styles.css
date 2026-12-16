@@ -678,3 +678,28 @@ p { margin: 0 0 1em; }
 .faq-360 .diy-sub { text-align: center; }
 .diy-thanks strong { color: var(--gold); }
 @media (max-width: 720px) { .diy-photo-f { aspect-ratio: 2 / 1; } .diy-photo-j { aspect-ratio: 16 / 9; } .diy-photo-g, .diy-photo-i, .diy-photo-k { aspect-ratio: 3 / 4; } }
+
+/* ---- Floating WhatsApp button ----
+   Fixed brand green, not a theme token: it has to read as WhatsApp in both themes.
+   Below the sticky header (z 50) so the open mobile menu covers it. */
+.wa-float {
+  position: fixed; z-index: 40;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25d366; color: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  transition: transform .15s ease, background .15s ease;
+}
+.wa-float svg { width: 34px; height: 34px; fill: currentColor; }
+.wa-float:hover { background: #1ebe5a; transform: scale(1.06); }
+.wa-float:focus-visible { border-radius: 50%; }
+@media (max-width: 720px) {
+  .wa-float { width: 54px; height: 54px; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .wa-float svg { width: 30px; height: 30px; }
+}
+/* room under the last footer line, so the button never sits on top of it */
+@media (max-width: 1340px) { .site-footer { padding-bottom: 92px; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float:hover { transform: none; } }
+@media print { .wa-float { display: none; } }
