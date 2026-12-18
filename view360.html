@@ -186,8 +186,8 @@
         <h3 class="lang-es">Graba el mando</h3>
         <p class="lang-en">Download StickRemote 4.2 and flash it to your M5StickS3 with the Arduino IDE. The stick shows one menu: B moves to the next item, A opens it.</p>
         <p class="lang-es">Descarga StickRemote 4.2 y grábalo en tu M5StickS3 con el Arduino IDE. El stick muestra un único menú: B pasa a la siguiente opción, A la abre.</p>
-        <p class="lang-en">Optional extras: a wired trigger button, and an EC11 rotary knob that turns the elevation turret in Field Target one click at a time. The <a href="#wiring">wiring diagrams</a> are just below.</p>
-        <p class="lang-es">Extras opcionales: un pulsador de disparo con cable y un mando giratorio EC11 que mueve la torreta de elevación en Field Target clic a clic. Los <a href="#wiring">esquemas de conexión</a> están justo debajo.</p>
+        <p class="lang-en">Optional extras: a wired trigger button, and an EC11 rotary knob that turns the elevation turret in Field Target one click at a time (experimental, not required). The <a href="#wiring">wiring diagrams</a> are just below.</p>
+        <p class="lang-es">Extras opcionales: un pulsador de disparo con cable y un mando giratorio EC11 que mueve la torreta de elevación en Field Target clic a clic (experimental, no es necesario). Los <a href="#wiring">esquemas de conexión</a> están justo debajo.</p>
         <a class="btn btn-gold" href="assets/downloads/StickRemote42.ino" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 12l5 5 5-5M4 21h16"/></svg>
           <span data-en="Download StickRemote 4.2" data-es="Descargar StickRemote 4.2">Download StickRemote 4.2</span>
@@ -221,8 +221,8 @@
     <span class="kicker" data-en="04 · Wiring" data-es="04 · Conexiones">04 · Wiring</span>
     <div class="chapter-head">
       <h2><span class="lang-en">Wire the knob and the trigger.</span><span class="lang-es">Conecta el mando y el gatillo.</span></h2>
-      <p class="lang-en">Both are optional, for firmware 4.2. Wire them with the stick off. No resistors anywhere: the stick's own pull-ups do the work. Red holes carry power: never connect anything to them.</p>
-      <p class="lang-es">Los dos son opcionales, para el firmware 4.2. Conéctalos con el stick apagado. Sin resistencias: el propio stick hace el trabajo. Los agujeros rojos llevan corriente: no conectes nada en ellos.</p>
+      <p class="lang-en">Both are optional, for firmware 4.2. The turret knob is not required: it is experimental, made for the WindMaster 3D-printed rifle. Wire them with the stick off. No resistors anywhere: the stick's own pull-ups do the work. Red holes carry power: never connect anything to them.</p>
+      <p class="lang-es">Los dos son opcionales, para el firmware 4.2. El mando de torreta no es necesario: es experimental, pensado para el rifle impreso en 3D de WindMaster. Conéctalos con el stick apagado. Sin resistencias: el propio stick hace el trabajo. Los agujeros rojos llevan corriente: no conectes nada en ellos.</p>
     </div>
     <div class="wiring-grid">
 <figure class="wiring-fig">
@@ -290,7 +290,7 @@
 <text x="144" y="178" font-size="13.5" fill="#6aa8f0" text-anchor="end" font-weight="600" data-en="outer pin" data-es="pin exterior">outer pin</text>
 <text x="248" y="204" font-size="13.5" fill="#f08a5a" text-anchor="start" font-weight="600" data-en="other outer pin" data-es="otro pin exterior">other outer pin</text>
 </svg>
-<figcaption><span class="lang-en">Middle pin to GND in hole 1, the outer two to G1 (hole 4) and G8 (hole 5), either way round. Leave the two pins on the other side of the EC11 (its push button) unconnected.</span><span class="lang-es">El pin central a GND en el agujero 1 y los dos exteriores a G1 (agujero 4) y G8 (agujero 5), en cualquier orden. Deja sin conectar los dos pines del otro lado del EC11 (su pulsador).</span></figcaption>
+<figcaption><span class="lang-en"><b>Not required.</b> Experimental, for the WindMaster 3D-printed rifle. Middle pin to GND in hole 1, the outer two to G1 (hole 4) and G8 (hole 5), either way round. Leave the two pins on the other side of the EC11 (its push button) unconnected.</span><span class="lang-es"><b>No es necesario.</b> Experimental, para el rifle impreso en 3D de WindMaster. El pin central a GND en el agujero 1 y los dos exteriores a G1 (agujero 4) y G8 (agujero 5), en cualquier orden. Deja sin conectar los dos pines del otro lado del EC11 (su pulsador).</span></figcaption>
 </figure>
 <figure class="wiring-fig">
 <h3><span class="lang-en">Find hole 1</span><span class="lang-es">Encuentra el agujero 1</span></h3>
