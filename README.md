@@ -6,7 +6,7 @@ Ballistics* (id `6805077876`) on the App Store. Plain HTML + CSS + vanilla JS â€
 build step, no framework. Hosted free on **GitHub Pages**.
 
 - **Bilingual** English / Spanish (in-page toggle; copy pulled from the app's own strings).
-- **Light + dark** themes (follows the OS, with a manual toggle).
+- **One dark theme** ("through the glass" design, 2026-12-18). Display type is Barlow Condensed, body Barlow, both self-hosted in `assets/fonts/` (SIL OFL, `OFL.txt` alongside) so pages still make no third-party request.
 - **Self-contained**: all CSS/JS/images are local, so the page loads with no
   third-party requests at all (matching the app's no-tracking stance).
 - **One deliberate exception**: pressing send on the contact form POSTs to
@@ -20,11 +20,13 @@ build step, no framework. Hosted free on **GitHub Pages**.
 ## Structure
 
 ```
-index.html         Landing page
+index.html         Landing page (keeps id="view360": the app links to /#view360)
+view360.html       360 VIEW build guide: photos, kit, firmware, questions. New 360 material goes here
 ballistics.html    "How the ballistics work" deep-dive
 privacy.html       Privacy policy (EN authoritative + ES courtesy translation)
-assets/css/styles.css   Design system (brand tokens, light/dark, components)
-assets/js/main.js       Language toggle, theme toggle, mobile nav
+assets/css/styles.css   Design system (tokens, components; dark only)
+assets/fonts/           Barlow + Barlow Condensed woff2, latin subset, OFL licence
+assets/js/main.js       Language toggle, mobile nav, contact form
 assets/js/charts.js     Lightweight SVG charts (illustrative ballistics data)
 assets/img/logo.png     Brand mark (from the app's drawable/logo1.png)
 assets/img/favicon.svg  Tab icon

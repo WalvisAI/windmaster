@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360 VIEW build guide: WindMaster</title>
+  <meta name="description" content="Build guide for WindMaster's 360 VIEW: clamp a phone in front of your scope and shoot a virtual 360° range with your own rifle. Kit list, build photos, M5StickS3 firmware and answers.">
+  <meta name="theme-color" content="#0d0e0c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="360 VIEW build guide: WindMaster">
+  <meta property="og:description" content="Your real rifle, a virtual range. Kit list, build photos, M5StickS3 firmware and answers.">
+  <meta property="og:image" content="assets/img/diy/build-desk.jpg">
+  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218a">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem('wm-lang');
+        if (l !== 'en' && l !== 'es') { var n = (navigator.language || 'en').toLowerCase(); l = n.indexOf('es') === 0 ? 'es' : 'en'; }
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="WindMaster home">
+      <img src="assets/img/logo.png" alt="" width="36" height="36">
+      <span class="brand-logotype"><span class="wm-wind">Wind</span><span class="wm-master">Master</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="#builds" data-en="Builds" data-es="Montajes">Builds</a>
+      <a href="#kit" data-en="What you need" data-es="Qué necesitas">What you need</a>
+      <a href="#firmware" data-en="Firmware" data-es="Firmware">Firmware</a>
+      <a href="#faq360" data-en="Questions" data-es="Preguntas">Questions</a>
+      <a href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
+      <a class="nav-coffee" href="https://ko-fi.com/windmasterft" target="_blank" rel="noopener" data-en="Buy me a coffee" data-es="Invítame a un café">Buy me a coffee</a>
+    </div>
+    <div class="nav-tools">
+      <div class="toggle-group" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-sm nav-cta" href="#get" data-en="Get the app" data-es="Descargar">Get the app</a>
+      <button type="button" class="icon-btn hamburger" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="kicker" data-en="Only for the very brave" data-es="Solo para valientes">Only for the very brave</span>
+    <h1><span class="lang-en">360 View</span><span class="lang-es">Vista 360</span></h1>
+    <p class="hero-tagline">
+      <span class="lang-en">This one is not for everybody. 360 VIEW is for shooters who are not scared of a bit of DIY. You clamp a phone in front of your scope, put a close-up lens on the objective so the scope can focus on the screen, and WindMaster draws a full 360° range around you that stays locked to the world as you move. You aim with your own rifle, your own scope and your own hold, take the shot, and the app scores it.</span>
+      <span class="lang-es">Esto no es para todo el mundo. VISTA 360 es para tiradores a los que no les asusta un poco de bricolaje. Sujetas un móvil delante del visor, pones una lente de aproximación en el objetivo para que el visor enfoque la pantalla, y WindMaster dibuja un campo de 360° a tu alrededor que se queda fijo en el mundo mientras te mueves. Apuntas con tu carabina, tu visor y tu propio pulso, haces el disparo y la app lo puntúa.</span>
+    </p>
+    <div class="chips">
+      <span class="chip" data-en="FT and HFT courses" data-es="Recorridos FT y HFT">FT and HFT courses</span>
+      <span class="chip" data-en="Standing · Kneeling" data-es="De pie · De rodillas">Standing · Kneeling</span>
+      <span class="chip" data-en="Bench Rest · Paper" data-es="Bench Rest · Papel">Bench Rest · Paper</span>
+      <span class="chip" data-en="Daily challenge" data-es="Reto diario">Daily challenge</span>
+      <span class="chip" data-en="Stats by position" data-es="Estadísticas por posición">Stats by position</span>
+    </div>
+  </div>
+  <figure class="hero-media">
+    <img src="assets/img/diy/build-desk.jpg" alt="A rifle on the bench with a carbon tube mount holding the phone in front of the scope, CAD drawings of the build on the monitors" loading="eager">
+    <figcaption data-en="Designed in CAD, built with carbon tubes and 3D-printed parts" data-es="Diseñado en CAD, construido con tubos de carbono y piezas impresas en 3D">Designed in CAD, built with carbon tubes and 3D-printed parts</figcaption>
+  </figure>
+</section>
+
+<div class="stats">
+  <div class="container stats-row">
+    <a class="stat" href="#builds" style="color:var(--text)"><b>01</b><span data-en="Real builds" data-es="Montajes reales">Real builds</span></a>
+    <a class="stat" href="#kit" style="color:var(--text)"><b>02</b><span data-en="What you need" data-es="Qué necesitas">What you need</span></a>
+    <a class="stat" href="#firmware" style="color:var(--text)"><b>03</b><span data-en="M5StickS3 firmware" data-es="Firmware del M5StickS3">M5StickS3 firmware</span></a>
+    <a class="stat" href="#faq360" style="color:var(--text)"><b>04</b><span data-en="Questions" data-es="Preguntas">Questions</span></a>
+  </div>
+</div>
+
+<!-- ============ BUILDS ============ -->
+<section class="section" id="builds">
+  <div class="container">
+    <span class="kicker" data-en="01 · Real builds" data-es="01 · Montajes reales">01 · Real builds</span>
+    <div class="chapter-head">
+      <h2><span class="lang-en">Ideas for your own.</span><span class="lang-es">Ideas para el tuyo.</span></h2>
+      <p class="lang-en">Real builds from real shooters, to give you ideas for your own.</p>
+      <p class="lang-es">Montajes reales de tiradores reales, para darte ideas para el tuyo.</p>
+    </div>
+    <div class="diy-photos">
+      <figure class="diy-photo diy-photo-a"><img src="assets/img/diy/build-desk.jpg" alt="A rifle on the bench with a carbon tube mount holding the phone in front of the scope, CAD drawings of the build on the monitors" loading="lazy"><figcaption data-en="Designed in CAD, built with carbon tubes and 3D-printed parts" data-es="Diseñado en CAD, construido con tubos de carbono y piezas impresas en 3D">Designed in CAD, built with carbon tubes and 3D-printed parts</figcaption></figure>
+      <figure class="diy-photo diy-photo-b"><img src="assets/img/diy/through-scope.jpg" alt="View through the scope: a Bench Rest card in sharp focus with shot holes on the bull" loading="lazy"><figcaption data-en="Through the scope: sharp, with your own reticle" data-es="A través del visor: nítido, con tu propia retícula">Through the scope: sharp, with your own reticle</figcaption></figure>
+      <figure class="diy-photo diy-photo-c"><img src="assets/img/diy/lens-holder.jpg" alt="A +2 close-up lens in a 3D-printed holder on the scope objective, with a tape measure" loading="lazy"><figcaption data-en="+2 lens in a printed holder on the objective" data-es="Lente +2 en un soporte impreso sobre el objetivo">+2 lens in a printed holder on the objective</figcaption></figure>
+      <figure class="diy-photo diy-photo-d"><img src="assets/img/diy/build-fx.jpg" alt="Carbon fibre tubes clamped to a PCP rifle holding the phone in front of the scope" loading="lazy"><figcaption data-en="Another build: carbon tubes on a PCP" data-es="Otro montaje: tubos de carbono en una PCP">Another build: carbon tubes on a PCP</figcaption></figure>
+      <figure class="diy-photo diy-photo-e"><img src="assets/img/diy/shooter-view.jpg" alt="Shooter's view behind the rifle: the phone at the end of the mount and the M5StickS3 wired to a trigger button" loading="lazy"><figcaption data-en="Behind the rifle, M5StickS3 wired to a trigger connector" data-es="Detrás de la carabina, M5StickS3 con conector al gatillo">Behind the rifle, M5StickS3 wired to a trigger connector</figcaption></figure>
+      <figure class="diy-photo diy-photo-f"><img src="assets/img/diy/trigger-connector.jpg" alt="A DIY trigger connector: a small switch behind the trigger blade wired to the M5StickS3 Grove port" loading="lazy"><figcaption data-en="The DIY trigger connector: a small switch behind the trigger, wired to the M5StickS3" data-es="El conector casero al gatillo: un pequeño interruptor tras el gatillo, conectado al M5StickS3">The DIY trigger connector: a small switch behind the trigger, wired to the M5StickS3</figcaption></figure>
+      <figure class="diy-photo diy-photo-g"><img src="assets/img/diy/trigger-steyr.jpg" alt="A small 3D-printed switch holder behind the trigger blade of a Steyr rifle, with a red and black wire" loading="lazy"><figcaption data-en="Same idea on a Steyr" data-es="La misma idea en una Steyr">Same idea on a Steyr</figcaption></figure>
+      <figure class="diy-photo diy-photo-h"><img src="assets/img/diy/trainer-rig.jpg" alt="A fully 3D-printed trainer on carbon tubes, with the phone at the front, an M5StickS3 in the frame, a pistol grip, cheekpiece and butt hook" loading="lazy"><figcaption data-en="Naim Kesepara's dedicated trainer, fully 3D-printed: phone, M5StickS3 and its own trigger" data-es="El entrenador dedicado de Naim Kesepara, todo impreso en 3D: teléfono, M5StickS3 y su propio gatillo">Naim Kesepara's dedicated trainer, fully 3D-printed: phone, M5StickS3 and its own trigger</figcaption></figure>
+      <figure class="diy-photo diy-photo-i"><img src="assets/img/diy/trainer-rig-top.jpg" alt="The 3D-printed trainer seen from above, the M5StickS3 seated in the frame and wired to the trigger" loading="lazy"><figcaption data-en="The same trainer from above" data-es="El mismo entrenador desde arriba">The same trainer from above</figcaption></figure>
+      <figure class="diy-photo diy-photo-j"><img src="assets/img/diy/trainer-white.jpg" alt="Naim Kesepara's 3D-printed trainer in white, with metal tubes, a brown fore-end, a grey grip and the M5StickS3 wired to the trigger, with more printed parts around it" loading="lazy"><figcaption data-en="Naim's trainer in white, with metal tubes" data-es="El entrenador de Naim en blanco, con tubos metálicos">Naim's trainer in white, with metal tubes</figcaption></figure>
+      <figure class="diy-photo diy-photo-k"><img src="assets/img/diy/trainer-parts.jpg" alt="The white trainer from above next to the printed parts for several more: frames, cheekpieces, butt hooks, grips and eyepiece tubes" loading="lazy"><figcaption data-en="And the parts to build several more" data-es="Y las piezas para montar varios más">And the parts to build several more</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KIT ============ -->
+<section class="section" id="kit">
+  <div class="container">
+    <span class="kicker" data-en="02 · What you need" data-es="02 · Qué necesitas">02 · What you need</span>
+    <h2 class="section-head"><span class="lang-en">The kit.</span><span class="lang-es">El equipo.</span></h2>
+    <div class="kit">
+      <div class="kit-item">
+        <h3 data-en="A phone" data-es="Un móvil">A phone</h3>
+        <p data-en="Android or iPhone with WindMaster installed. A spare one is ideal: it lives on the rifle while you shoot." data-es="Android o iPhone con WindMaster instalada. Lo ideal es uno de sobra: va montado en la carabina mientras tiras.">Android or iPhone with WindMaster installed. A spare one is ideal: it lives on the rifle while you shoot.</p>
+      </div>
+      <div class="kit-item">
+        <h3 data-en="A phone mount" data-es="Un soporte para el móvil">A phone mount</h3>
+        <p data-en="Something that holds the phone firmly in front of the scope, screen facing the objective, and moves with the rifle. We build ours from carbon fibre tubes, see below." data-es="Algo que sujete el móvil firme delante del visor, con la pantalla mirando al objetivo, y que se mueva con la carabina. Nosotros lo hacemos con tubos de fibra de carbono, mira abajo.">Something that holds the phone firmly in front of the scope, screen facing the objective, and moves with the rifle. We build ours from carbon fibre tubes, see below.</p>
+      </div>
+      <div class="kit-item">
+        <h3 data-en="Your rifle and scope" data-es="Tu carabina y tu visor">Your rifle and scope</h3>
+        <p data-en="Always unloaded. Dry firing is optional, and never with a springer: it damages it. Our recommendation is the M5StickS3 with a trigger connector instead (below)." data-es="Siempre descargados. El tiro en seco es opcional, y nunca con una de muelle: la daña. Nuestra recomendación es el M5StickS3 con un conector al gatillo (abajo).">Always unloaded. Dry firing is optional, and never with a springer: it damages it. Our recommendation is the M5StickS3 with a trigger connector instead (below).</p>
+      </div>
+    </div>
+    <div class="kit" style="margin-top:48px">
+      <div class="kit-item">
+        <img class="kit-img" src="assets/img/diy/carbon-tubes.png" alt="Carbon fibre tubes" loading="lazy">
+        <h3 data-en="Carbon fibre tubes (x3)" data-es="Tubos de fibra de carbono (x3)">Carbon fibre tubes (x3)</h3>
+        <p data-en="For the mount: three tubes, 50 cm long and 2 cm in diameter. Three fixing points hold the phone rock steady, so it does not move at all." data-es="Para el soporte: tres tubos de 50 cm de largo y 2 cm de diámetro. Tres puntos de fijación sujetan el móvil con total estabilidad, para que no se mueva nada.">For the mount: three tubes, 50 cm long and 2 cm in diameter. Three fixing points hold the phone rock steady, so it does not move at all.</p>
+        <span class="price" data-en="About $30" data-es="Unos 30 $">About $30</span>
+      </div>
+      <div class="kit-item">
+        <img class="kit-img" onerror="this.remove()" src="assets/img/diy/macro.png" alt="Close-up lens filters, +1 to +10" loading="lazy">
+        <h3 data-en="Close-up lens (+2)" data-es="Lente de aproximación (+2)">Close-up lens (+2)</h3>
+        <p data-en="A +2 dioptre close-up filter over the objective lets the scope focus on the phone's screen. Pick one bigger than your scope's objective diameter. Put the phone about 48 cm from the lens and finish with the side focus. Only needed on scopes of 10x magnification or more." data-es="Un filtro de aproximación de +2 dioptrías sobre el objetivo permite al visor enfocar la pantalla del móvil. Elige uno más grande que el diámetro del objetivo de tu visor. Coloca el móvil a unos 48 cm de la lente y termina con el enfoque lateral. Solo hace falta en visores de 10 aumentos o más.">A +2 dioptre close-up filter over the objective lets the scope focus on the phone's screen. Pick one bigger than your scope's objective diameter. Put the phone about 48 cm from the lens and finish with the side focus. Only needed on scopes of 10x magnification or more.</p>
+        <span class="price" data-en="About $10" data-es="Unos 10 $">About $10</span>
+      </div>
+      <div class="kit-item reco">
+        <img class="kit-img" onerror="this.remove()" src="assets/img/diy/m5sticks3.png" alt="M5StickS3, 48 x 24 x 15 mm" loading="lazy">
+        <span class="reco-tag" data-en="Recommended" data-es="Recomendado">Recommended</span>
+        <h3>M5StickS3</h3>
+        <p data-en="A tiny Bluetooth remote on the rifle: start, shoot, move and turn the reticle, change magnification and zero the gyro without touching the phone." data-es="Un mando Bluetooth diminuto en la carabina: empezar, disparar, mover y girar la retícula, cambiar aumentos y poner a cero el giroscopio sin tocar el móvil.">A tiny Bluetooth remote on the rifle: start, shoot, move and turn the reticle, change magnification and zero the gyro without touching the phone.</p>
+        <p data-en="Make a DIY connector to your trigger: a small switch at the trigger wired to the stick's Grove port (GND and G9). You shoot with your own trigger, and the rifle never has to dry fire. Never wire it to the 5V pin." data-es="Hazte un conector casero al gatillo: un pequeño interruptor en el gatillo conectado al puerto Grove del stick (GND y G9). Disparas con tu propio gatillo y la carabina no tiene que disparar en seco. Nunca lo conectes al pin de 5V.">Make a DIY connector to your trigger: a small switch at the trigger wired to the stick's Grove port (GND and G9). You shoot with your own trigger, and the rifle never has to dry fire. Never wire it to the 5V pin.</p>
+        <span class="price" data-en="About $25" data-es="Unos 25 $">About $25</span>
+      </div>
+    </div>
+    <div class="notes" style="margin-top:48px">
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>
+          <span class="lang-en"><strong>Unloaded, every time.</strong> The phone sits in front of your scope, close to the muzzle. Check the chamber and the magazine before you mount it, and keep pellets out of reach while you train. Never load a pellet: 360 VIEW does not need one.</span>
+          <span class="lang-es"><strong>Descargada, siempre.</strong> El móvil va delante del visor, cerca de la boca del cañón. Revisa la recámara y el cargador antes de montarlo y aparta los balines mientras entrenas. Nunca cargues un balín: VISTA 360 no lo necesita.</span>
+        </p>
+      </div>
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        <p>
+          <span class="lang-en"><strong>Why ZERO GYRO.</strong> A phone's gyroscope drifts a little as it warms up, so the range can slowly creep sideways. Hold the rifle still and tap ZERO GYRO, or zero it from the M5StickS3. Left still in a menu, the app zeroes it by itself.</span>
+          <span class="lang-es"><strong>Por qué CERO GIRO.</strong> El giroscopio del móvil se desvía un poco al calentarse, así que el campo puede ir desplazándose poco a poco. Deja la carabina quieta y pulsa CERO GIRO, o ponlo a cero desde el M5StickS3. Quieta en un menú, la app lo pone a cero sola.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIRMWARE ============ -->
+<section class="section" id="firmware">
+  <div class="container">
+    <span class="kicker" data-en="03 · M5StickS3 firmware" data-es="03 · Firmware del M5StickS3">03 · M5StickS3 firmware</span>
+    <div class="firmware">
+      <div>
+        <h3 class="lang-en">Flash the remote</h3>
+        <h3 class="lang-es">Graba el mando</h3>
+        <p class="lang-en">Download StickRemote 4.0 and flash it to your M5StickS3 with the Arduino IDE. The stick shows one menu: B moves to the next item, A opens it.</p>
+        <p class="lang-es">Descarga StickRemote 4.0 y grábalo en tu M5StickS3 con el Arduino IDE. El stick muestra un único menú: B pasa a la siguiente opción, A la abre.</p>
+        <a class="btn btn-gold" href="assets/downloads/StickRemote40.ino" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 12l5 5 5-5M4 21h16"/></svg>
+          <span data-en="Download StickRemote 4.0" data-es="Descargar StickRemote 4.0">Download StickRemote 4.0</span>
+        </a>
+      </div>
+      <ol class="diy-steps lang-en">
+        <li>Install <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE 2</a>.</li>
+        <li>File &gt; Preferences &gt; Additional boards manager URLs: <code>https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json</code></li>
+        <li>Boards Manager: install <strong>M5Stack</strong> (3.2.5 or newer).</li>
+        <li>Library Manager: install <strong>M5Unified</strong> (accept M5GFX) and <strong>NimBLE-Arduino</strong> 2.x.</li>
+        <li>Tools &gt; Board &gt; M5Stack &gt; <strong>M5StickS3</strong>, open the file and Upload.</li>
+        <li>No port? Hold the side button about 2 s until the green LED blinks, upload, then press it once.</li>
+        <li>In the app: GAME &gt; 360 VIEW, tap <strong>M5StickS3</strong> to connect.</li>
+      </ol>
+      <ol class="diy-steps lang-es">
+        <li>Instala <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE 2</a>.</li>
+        <li>Archivo &gt; Preferencias &gt; URLs adicionales del gestor de placas: <code>https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json</code></li>
+        <li>Gestor de placas: instala <strong>M5Stack</strong> (3.2.5 o posterior).</li>
+        <li>Gestor de bibliotecas: instala <strong>M5Unified</strong> (acepta M5GFX) y <strong>NimBLE-Arduino</strong> 2.x.</li>
+        <li>Herramientas &gt; Placa &gt; M5Stack &gt; <strong>M5StickS3</strong>, abre el archivo y pulsa Subir.</li>
+        <li>¿No aparece el puerto? Mantén el botón lateral unos 2 s hasta que parpadee el LED verde, sube y púlsalo una vez.</li>
+        <li>En la app: JUEGO &gt; VISTA 360, toca <strong>M5StickS3</strong> para conectar.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 360 FAQ ============ -->
+<section class="section" id="faq360">
+  <div class="container two-col">
+    <div>
+      <span class="kicker" data-en="04 · Questions" data-es="04 · Preguntas">04 · Questions</span>
+      <h2><span class="lang-en">360 View questions.</span><span class="lang-es">Preguntas sobre Vista 360.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span class="lang-en">The range slowly slides sideways, but I am not moving the rifle</span><span class="lang-es">El campo se desplaza poco a poco hacia un lado, pero no muevo la carabina</span></summary>
+        <p class="lang-en">That is the phone's gyroscope drifting, and it gets worse as the phone warms up. Rest the rifle completely still on a bag, a bench or the ground and press ZERO GYRO in SETTINGS (or ZERO GYRO on the M5StickS3). It counts down 5 seconds while it measures the gyro's own error; if it says "Moved, starting again", something touched the rifle, so let it finish. Zero it again every now and then, above all in the first minutes of a session. The app also zeroes itself when the rifle rests still for 15 seconds in the 360 VIEW menus. If the range still slides right after a fresh zero, check that the phone cannot move in its mount, and keep it out of the sun and off the charger, which heat it up.</p>
+        <p class="lang-es">Es el giroscopio del móvil, que se desvía, y más cuanto más se calienta. Apoya la carabina totalmente quieta en una bolsa, un banco o el suelo y pulsa CERO GIRO en AJUSTES (o ZERO GYRO en el M5StickS3). Cuenta 5 segundos mientras mide el error propio del giroscopio; si pone "Se ha movido, empezando de nuevo", algo ha tocado la carabina, así que deja que termine. Repítelo de vez en cuando, sobre todo en los primeros minutos de la sesión. La app también se pone a cero sola cuando la carabina descansa quieta 15 segundos en los menús de VISTA 360. Si el campo sigue desplazándose justo después de un cero, comprueba que el móvil no se pueda mover en el soporte, y no lo dejes al sol ni cargando, porque se calienta.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">The targets move far too much, I cannot hold on them</span><span class="lang-es">Los blancos se mueven demasiado, no consigo sujetarme en ellos</span></summary>
+        <p class="lang-en">360 VIEW shows your real wobble at the game's magnification, and at 30x or 50x a real hold moves a lot. To make it calmer while you build up, open SETTINGS and lower <strong>Scale correction</strong>: at ×0.50 every movement is drawn half as big. The targets shrink with it, so then raise <strong>Target size</strong> by the same factor (×0.50 means 200 %, ×0.25 means 400 %) to get them back to their size. Lowering the game's magnification calms it too, as it would on your real scope. When your hold improves, go back towards ×1.00 and 100 %: that is real size and real movement.</p>
+        <p class="lang-es">VISTA 360 muestra tu temblor real a los aumentos del juego, y a 30x o 50x un pulso real se mueve mucho. Para que sea más tranquilo mientras progresas, abre AJUSTES y baja la <strong>Corrección de escala</strong>: a ×0,50 cada movimiento se dibuja a la mitad. Los blancos se encogen con ella, así que sube el <strong>Tamaño de los blancos</strong> en la misma proporción (×0,50 son 200 %, ×0,25 son 400 %) para devolverlos a su tamaño. Bajar los aumentos del juego también lo calma, igual que en tu visor real. Cuando mejore tu pulso, vuelve hacia ×1,00 y 100 %: es el tamaño real y el movimiento real.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">The targets look too big or too small in my reticle</span><span class="lang-es">Los blancos se ven demasiado grandes o pequeños en mi retícula</span></summary>
+        <p class="lang-en">First check SETTINGS: <strong>Your scope's magnification</strong> must be where your real scope's dial stays behind the phone, <strong>Scale correction</strong> ×1.00 and <strong>Target size</strong> 100 %. Then put the game on the magnification where your reticle reads true mils and measure a kill zone: a 40 mm kill zone at 40 m should cover exactly 1 mil. Only if it does not, nudge Scale correction until it does. The phone should be at the lens's own distance, about 48 to 50 cm for a +2 lens.</p>
+        <p class="lang-es">Primero revisa AJUSTES: <strong>Aumentos de tu visor</strong> debe ser donde se queda el dial de tu visor real detrás del móvil, la <strong>Corrección de escala</strong> en ×1,00 y el <strong>Tamaño de los blancos</strong> en 100 %. Después pon el juego en los aumentos a los que tu retícula marca mils reales y mide una zona de impacto: una de 40 mm a 40 m debe ocupar justo 1 mil. Solo si no es así, ajusta la Corrección de escala hasta que lo sea. El móvil debe estar a la distancia propia de la lente, unos 48 a 50 cm para una +2.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">The picture is blurry through the scope</span><span class="lang-es">La imagen se ve borrosa a través del visor</span></summary>
+        <p class="lang-en">Use a +2 close-up lens bigger than your objective, put the phone about 48 cm from it and finish with the side focus (parallax), not the eyepiece. It needs a scope of 10x or more. Turn the phone's brightness up and clean the lens and the screen.</p>
+        <p class="lang-es">Usa una lente de aproximación +2 más grande que tu objetivo, coloca el móvil a unos 48 cm y termina con el enfoque lateral (paralaje), no con el ocular. Hace falta un visor de 10x o más. Sube el brillo del móvil y limpia la lente y la pantalla.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">My shots are not detected, or they go off by themselves</span><span class="lang-es">No detecta mis disparos, o se disparan solos</span></summary>
+        <p class="lang-en">With dry fire, the shot is the jolt of the action. If shots are missed, lower <strong>Shot threshold</strong> in SETTINGS; if a bump or a knock fires, raise it. The surest trigger is the M5StickS3 with a switch at your own trigger: nothing fires unless you press it. You can also shoot with a tap on the screen.</p>
+        <p class="lang-es">En seco, el disparo es la sacudida del mecanismo. Si se le escapan disparos, baja el <strong>Umbral del disparo</strong> en AJUSTES; si un golpe o un roce dispara, súbelo. La activación más segura es el M5StickS3 con un interruptor en tu propio gatillo: no dispara nada si no lo pulsas. También puedes disparar tocando la pantalla.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">The shot lands away from where I was aiming</span><span class="lang-es">El tiro cae lejos de donde apuntaba</span></summary>
+        <p class="lang-en">Remember it is scored like a real pellet: your ballistic profile, the wind and the cant all move it, so check the wind box and the level before you blame the app. If every shot is off the same way, line the red cross up exactly under your reticle in SETTINGS. If the shot always lands where the crosshair was a moment later, try <strong>Latency compensation</strong>.</p>
+        <p class="lang-es">Recuerda que se puntúa como un balín real: tu perfil balístico, el viento y el canteo lo mueven, así que mira el recuadro del viento y el nivel antes de culpar a la app. Si todos los tiros se desvían igual, alinea la cruz roja justo bajo tu retícula en AJUSTES. Si el tiro cae siempre donde estaba la retícula un instante después, prueba la <strong>Compensación de retardo</strong>.</p>
+      </details>
+      <details>
+        <summary><span class="lang-en">Can I use it without a scope?</span><span class="lang-es">¿Puedo usarla sin visor?</span></summary>
+        <p class="lang-en">Yes. Look through an empty tube and turn on <strong>Empty tube reticle</strong> in SETTINGS: the reticle you choose is drawn inside the red circle in place of the cross. No close-up lens is needed then.</p>
+        <p class="lang-es">Sí. Mira a través de un tubo vacío y activa <strong>Retícula para tubo vacío</strong> en AJUSTES: la retícula que elijas se dibuja dentro del círculo rojo en lugar de la cruz. Entonces no hace falta lente de aproximación.</p>
+      </details>
+    </div>
+  </div>
+  <div class="container">
+    <p class="diy-thanks lang-en">Many thanks to <strong>Naim Kesepara</strong> for bringing up the initial idea, and for the help with the testing and the designs! See more of his work at <a href="https://www.naimdesigner.com.tr/en" target="_blank" rel="noopener">naimdesigner.com.tr</a>.</p>
+    <p class="diy-thanks lang-es">¡Muchas gracias a <strong>Naim Kesepara</strong> por plantear la idea inicial y por su ayuda con las pruebas y los diseños! Puedes ver más de su trabajo en <a href="https://www.naimdesigner.com.tr/en" target="_blank" rel="noopener">naimdesigner.com.tr</a>.</p>
+  </div>
+</section>
+
+<section class="cta-band" id="get">
+  <div class="container">
+    <div>
+      <h2><span class="lang-en">Bring the range with you.</span><span class="lang-es">Lleva el campo contigo.</span></h2>
+      <p class="lang-en">360 VIEW is part of WindMaster, free on both stores.</p>
+      <p class="lang-es">VISTA 360 es parte de WindMaster, gratis en las dos tiendas.</p>
+    </div>
+    <div class="store-row">
+      <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.walvisai.fieldtargetwindmaster" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .8.9 1.3 1.6.9l14-8.5c.6-.4.6-1.3 0-1.7l-14-8.5C3.9 2.2 3 2.7 3 3.5z"/></svg>
+        <span class="bp-text"><span class="bp-sub" data-en="Get it on" data-es="Disponible en">Get it on</span><span class="bp-main">Google Play</span></span>
+      </a>
+      <a class="btn btn-apple" href="https://apps.apple.com/us/app/windmaster-airgun-ballistics/id6805077876" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span class="bp-text"><span class="bp-sub" data-en="Download on the" data-es="Consíguelo en la">Download on the</span><span class="bp-main">App Store</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="36" height="36"><span class="brand-logotype"><span class="wm-wind">Wind</span><span class="wm-master">Master</span></span></a>
+        <p class="lang-en">Field Target Wind Master, a reticle and wind-reading trainer for airgun Field Target. Built by WalvisAI.</p>
+        <p class="lang-es">Field Target Wind Master, un entrenador de retícula y lectura de viento para Field Target de aire comprimido. Creado por WalvisAI.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4 data-en="Product" data-es="Producto">Product</h4>
+          <a href="index.html#features" data-en="Tools" data-es="Herramientas">Tools</a>
+          <a href="ballistics.html" data-en="Ballistics" data-es="Balística">Ballistics</a>
+          <a href="view360.html" data-en="360 View guide" data-es="Guía de Vista 360">360 View guide</a>
+          <a href="https://play.google.com/store/apps/details?id=com.walvisai.fieldtargetwindmaster" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/us/app/windmaster-airgun-ballistics/id6805077876" target="_blank" rel="noopener">App Store</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Legal and contact" data-es="Legal y contacto">Legal and contact</h4>
+          <a href="privacy.html" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a>
+          <a href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
+          <a href="mailto:windmasterft@gmail.com">windmasterft@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Language" data-es="Idioma">Language</h4>
+          <span data-set-lang="en" role="button" tabindex="0">English</span>
+          <span data-set-lang="es" role="button" tabindex="0">Español</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> WalvisAI · Field Target Wind Master</span>
+      <span data-en="Made for the Field Target community" data-es="Hecho para la comunidad del Field Target">Made for the Field Target community</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/353872996190" target="_blank" rel="noopener"
+   aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp"
+   data-en-aria-label="Chat with us on WhatsApp" data-es-aria-label="Escríbenos por WhatsApp"
+   data-en-title="Chat with us on WhatsApp" data-es-title="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script src="assets/js/main.js?v=20260828d" defer></script>
+</body>
+</html>
