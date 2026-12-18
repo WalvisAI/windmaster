@@ -1,4 +1,4 @@
-/* WindMaster — lightweight SVG charts (no dependencies).
+/* WindMaster: lightweight SVG charts (no dependencies).
    Colours come from CSS classes (--series-*, --chart-*) so they follow the theme.
    Data are illustrative curves in realistic ranges; the app computes exact values. */
 (function () {
@@ -167,7 +167,7 @@
       title: "Pellet path vs line of sight",
       x: { min: 5, max: 55, ticks: [10, 20, 25, 30, 40, 50], label: "Range (m)", unit: " m" },
       y: { min: -36, max: 5, ticks: [0, -10, -20, -30], label: "Height vs sight line (cm)", unit: " cm", tipD: 1 },
-      ref: { y: 0, label: "line of sight — zero 25 m" },
+      ref: { y: 0, label: "line of sight, zero 25 m" },
       series: [{ cls: "wm-s1", points: [[9,-0.3],[15,1.0],[20,0.9],[25,0.0],[30,-2.3],[35,-5.6],[40,-10.2],[45,-16.5],[50,-24.5],[55,-34.5]] }]
     },
     wind: {
