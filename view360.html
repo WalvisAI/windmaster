@@ -13,7 +13,7 @@
   <meta property="og:description" content="Your real rifle, a virtual range. Kit list, build photos, M5StickS3 firmware and answers.">
   <meta property="og:image" content="assets/img/diy/build-desk.jpg">
   <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218d">
   <script>
     (function () {
       try {
@@ -38,6 +38,7 @@
       <a href="#builds" data-en="Builds" data-es="Montajes">Builds</a>
       <a href="#kit" data-en="What you need" data-es="Qué necesitas">What you need</a>
       <a href="#firmware" data-en="Firmware" data-es="Firmware">Firmware</a>
+      <a href="#wiring" data-en="Wiring" data-es="Conexiones">Wiring</a>
       <a href="#faq360" data-en="Questions" data-es="Preguntas">Questions</a>
       <a href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
       <a class="nav-coffee" href="https://ko-fi.com/windmasterft" target="_blank" rel="noopener" data-en="Buy me a coffee" data-es="Invítame a un café">Buy me a coffee</a>
@@ -81,11 +82,12 @@
 </section>
 
 <div class="stats">
-  <div class="container stats-row">
+  <div class="container stats-row stats-row-5">
     <a class="stat" href="#builds" style="color:var(--text)"><b>01</b><span data-en="Real builds" data-es="Montajes reales">Real builds</span></a>
     <a class="stat" href="#kit" style="color:var(--text)"><b>02</b><span data-en="What you need" data-es="Qué necesitas">What you need</span></a>
-    <a class="stat" href="#firmware" style="color:var(--text)"><b>03</b><span data-en="M5StickS3 firmware" data-es="Firmware del M5StickS3">M5StickS3 firmware</span></a>
-    <a class="stat" href="#faq360" style="color:var(--text)"><b>04</b><span data-en="Questions" data-es="Preguntas">Questions</span></a>
+    <a class="stat" href="#firmware" style="color:var(--text)"><b>03</b><span data-en="Firmware" data-es="Firmware">Firmware</span></a>
+    <a class="stat" href="#wiring" style="color:var(--text)"><b>04</b><span data-en="Wiring" data-es="Conexiones">Wiring</span></a>
+    <a class="stat" href="#faq360" style="color:var(--text)"><b>05</b><span data-en="Questions" data-es="Preguntas">Questions</span></a>
   </div>
 </div>
 
@@ -184,8 +186,8 @@
         <h3 class="lang-es">Graba el mando</h3>
         <p class="lang-en">Download StickRemote 4.2 and flash it to your M5StickS3 with the Arduino IDE. The stick shows one menu: B moves to the next item, A opens it.</p>
         <p class="lang-es">Descarga StickRemote 4.2 y grábalo en tu M5StickS3 con el Arduino IDE. El stick muestra un único menú: B pasa a la siguiente opción, A la abre.</p>
-        <p class="lang-en">Optional extras: a wired trigger button, and an EC11 rotary knob that turns the elevation turret in Field Target one click at a time. The notes at the top of the file show how to wire both.</p>
-        <p class="lang-es">Extras opcionales: un pulsador de disparo con cable y un mando giratorio EC11 que mueve la torreta de elevación en Field Target clic a clic. Las notas al principio del archivo explican cómo conectar los dos.</p>
+        <p class="lang-en">Optional extras: a wired trigger button, and an EC11 rotary knob that turns the elevation turret in Field Target one click at a time. The <a href="#wiring">wiring diagrams</a> are just below.</p>
+        <p class="lang-es">Extras opcionales: un pulsador de disparo con cable y un mando giratorio EC11 que mueve la torreta de elevación en Field Target clic a clic. Los <a href="#wiring">esquemas de conexión</a> están justo debajo.</p>
         <a class="btn btn-gold" href="assets/downloads/StickRemote42.ino" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 12l5 5 5-5M4 21h16"/></svg>
           <span data-en="Download StickRemote 4.2" data-es="Descargar StickRemote 4.2">Download StickRemote 4.2</span>
@@ -213,11 +215,257 @@
   </div>
 </section>
 
+<!-- ============ WIRING ============ -->
+<section class="section" id="wiring">
+  <div class="container">
+    <span class="kicker" data-en="04 · Wiring" data-es="04 · Conexiones">04 · Wiring</span>
+    <div class="chapter-head">
+      <h2><span class="lang-en">Wire the knob and the trigger.</span><span class="lang-es">Conecta el mando y el gatillo.</span></h2>
+      <p class="lang-en">Both are optional, for firmware 4.2. Wire them with the stick off. No resistors anywhere: the stick's own pull-ups do the work. Red holes carry power: never connect anything to them.</p>
+      <p class="lang-es">Los dos son opcionales, para el firmware 4.2. Conéctalos con el stick apagado. Sin resistencias: el propio stick hace el trabajo. Los agujeros rojos llevan corriente: no conectes nada en ellos.</p>
+    </div>
+    <div class="wiring-grid">
+<figure class="wiring-fig">
+<h3><span class="lang-en">Turret knob: EC11 to the <span class="nowrap">16-hole</span> socket</span><span class="lang-es">Mando de torreta: EC11 al zócalo de 16 agujeros</span></h3>
+<svg viewBox="0 0 400 486" role="img" aria-label="EC11 encoder: middle pin to GND, hole 1. Outer pins to G1, hole 4, and G8, hole 5." data-en-aria-label="EC11 encoder: middle pin to GND, hole 1. Outer pins to G1, hole 4, and G8, hole 5." data-es-aria-label="Encoder EC11: pin central a GND, agujero 1. Pines exteriores a G1, agujero 4, y G8, agujero 5.">
+<rect x="149" y="136" width="10" height="46" rx="2" fill="#b9bcc0"/><circle cx="154" cy="176" r="3" fill="#171915"/>
+<rect x="191" y="136" width="10" height="46" rx="2" fill="#b9bcc0"/><circle cx="196" cy="176" r="3" fill="#171915"/>
+<rect x="233" y="136" width="10" height="46" rx="2" fill="#b9bcc0"/><circle cx="238" cy="176" r="3" fill="#171915"/>
+<rect x="134" y="20" width="124" height="122" rx="6" fill="#9aa0a6"/><rect x="142" y="28" width="108" height="106" rx="4" fill="#b7bcc1"/><circle cx="196" cy="76" r="28" fill="#8b9197"/><path d="M180 64a20 20 0 1 1 0 24z" fill="#e3e6e8"/>
+<text x="196" y="126" font-size="15" fill="#22262a" text-anchor="middle" font-weight="700">EC11</text>
+<path d="M14 272a20 20 0 0 1 20-20h332a20 20 0 0 1 20 20v190a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z" fill="#3a3c36"/>
+<rect x="26" y="256" width="348" height="170" rx="3" fill="#23261f"/>
+<rect x="32" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="49" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G5</text>
+<rect x="74" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="91" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G4</text>
+<rect x="116" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="133" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G6</text>
+<rect x="158" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="175" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G7</text>
+<rect x="200" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="217" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G43</text>
+<rect x="242" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="259" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G44</text>
+<rect x="284" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="301" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G2</text>
+<rect x="326" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="343" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G3</text>
+<rect x="32" y="316" width="34" height="36" rx="3" fill="#ece8dc"/>
+<text x="49" y="339" font-size="12.5" fill="#0d0e0c" text-anchor="middle" font-weight="700">GND</text>
+<text x="49" y="370" font-size="13" fill="#ece8dc" text-anchor="middle" font-weight="700">1</text>
+<rect x="74" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="91" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">5V</text>
+<text x="91" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">2</text>
+<rect x="116" y="316" width="34" height="36" rx="3" fill="#34372f"/>
+<text x="133" y="339" font-size="12.5" fill="#a29f94" text-anchor="middle" font-weight="700">G0</text>
+<text x="133" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">3</text>
+<rect x="158" y="316" width="34" height="36" rx="3" fill="#3987e5"/>
+<text x="175" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">G1</text>
+<text x="175" y="370" font-size="13" fill="#ece8dc" text-anchor="middle" font-weight="700">4</text>
+<rect x="200" y="316" width="34" height="36" rx="3" fill="#d95926"/>
+<text x="217" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">G8</text>
+<text x="217" y="370" font-size="13" fill="#ece8dc" text-anchor="middle" font-weight="700">5</text>
+<rect x="242" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="259" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">BAT</text>
+<text x="259" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">6</text>
+<rect x="284" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="301" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<text x="301" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">7</text>
+<rect x="326" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="343" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">5VIN</text>
+<text x="343" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">8</text>
+<text x="200" y="397" font-size="13.5" fill="#ece8dc" text-anchor="middle" font-weight="600" data-en="Back of the stick, sticker facing you" data-es="Trasera del stick, pegatina hacia ti">Back of the stick, sticker facing you</text>
+<text x="200" y="415" font-size="13" fill="#ff6b5e" text-anchor="middle" font-weight="700" data-en="Red = power: leave empty" data-es="Rojo = corriente: déjalo libre">Red = power: leave empty</text>
+<rect x="150" y="440" width="100" height="42" rx="4" fill="#ece8dc"/><rect x="162" y="452" width="76" height="30" fill="#a29f94"/>
+<text x="137" y="466" font-size="13" fill="#ece8dc" text-anchor="end" font-weight="500" data-en="Grove port" data-es="Puerto Grove">Grove port</text>
+<text x="263" y="466" font-size="13" fill="#ece8dc" text-anchor="start" font-weight="500" data-en="USB-C end" data-es="Lado USB-C">USB-C end</text>
+<path d="M217 316V306H238V182" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M217 316V306H238V182" fill="none" stroke="#d95926" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 316V306H154V182" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M175 316V306H154V182" fill="none" stroke="#3987e5" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M49 316V306H20V214H146a8 8 0 0 1 16 0H196V182" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M49 316V306H20V214H146a8 8 0 0 1 16 0H196V182" fill="none" stroke="#ece8dc" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="49" cy="316" r="5" fill="#ece8dc" stroke="#171915" stroke-width="1.5"/>
+<circle cx="175" cy="316" r="5" fill="#3987e5" stroke="#171915" stroke-width="1.5"/>
+<circle cx="217" cy="316" r="5" fill="#d95926" stroke="#171915" stroke-width="1.5"/>
+<text x="32" y="204" font-size="13.5" fill="#ece8dc" text-anchor="start" font-weight="600" data-en="middle pin" data-es="pin central">middle pin</text>
+<text x="144" y="178" font-size="13.5" fill="#6aa8f0" text-anchor="end" font-weight="600" data-en="outer pin" data-es="pin exterior">outer pin</text>
+<text x="248" y="204" font-size="13.5" fill="#f08a5a" text-anchor="start" font-weight="600" data-en="other outer pin" data-es="otro pin exterior">other outer pin</text>
+</svg>
+<figcaption><span class="lang-en">Middle pin to GND in hole 1, the outer two to G1 (hole 4) and G8 (hole 5), either way round. Leave the two pins on the other side of the EC11 (its push button) unconnected.</span><span class="lang-es">El pin central a GND en el agujero 1 y los dos exteriores a G1 (agujero 4) y G8 (agujero 5), en cualquier orden. Deja sin conectar los dos pines del otro lado del EC11 (su pulsador).</span></figcaption>
+</figure>
+<figure class="wiring-fig">
+<h3><span class="lang-en">Find hole 1</span><span class="lang-es">Encuentra el agujero 1</span></h3>
+<svg viewBox="0 0 400 316" role="img" aria-label="The socket end seen with the screen on top: hole 1 is at the left, on the side of the clear LED." data-en-aria-label="The socket end seen with the screen on top: hole 1 is at the left, on the side of the clear LED." data-es-aria-label="El extremo del zócalo visto con la pantalla arriba: el agujero 1 está a la izquierda, del lado del LED transparente.">
+<rect x="20" y="20" width="360" height="212" rx="10" fill="#3a3c36"/><path d="M20 92H380" stroke="#000" stroke-width="2" opacity=".5"/>
+<text x="200" y="60" font-size="14" fill="#ece8dc" text-anchor="middle" font-weight="500" data-en="screen side" data-es="lado de la pantalla">screen side</text>
+<rect x="76" y="114" width="50" height="34" rx="3" fill="#17181a"/><circle cx="101" cy="131" r="8" fill="#cfd3d6"/><circle cx="101" cy="131" r="3" fill="#5c6166"/>
+<rect x="164" y="106" width="14" height="30" rx="7" fill="#17181a"/>
+<rect x="193" y="106" width="14" height="30" rx="7" fill="#17181a"/>
+<rect x="222" y="106" width="14" height="30" rx="7" fill="#17181a"/>
+<rect x="274" y="112" width="50" height="36" rx="3" fill="#17181a"/><rect x="36" y="148" width="328" height="80" rx="3" fill="#17181a"/>
+<rect x="46" y="156" width="27" height="27" fill="#050506" stroke="#ffd464" stroke-width="3"/>
+<rect x="86" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="126" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="166" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="206" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="246" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="286" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="326" y="156" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="46" y="191" width="27" height="27" fill="#050506" stroke="#ffd464" stroke-width="3"/>
+<rect x="86" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="126" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="166" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="206" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="246" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="286" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<rect x="326" y="191" width="27" height="27" fill="#050506" stroke="#6b7075" stroke-width="1.2"/>
+<text x="200" y="252" font-size="14" fill="#ece8dc" text-anchor="middle" font-weight="500" data-en="sticker side" data-es="lado de la pegatina">sticker side</text>
+<path d="M59 290V250" stroke="#ece8dc" stroke-width="2"/><path d="M59 242l-6 12h12z" fill="#ece8dc"/>
+<text x="20" y="308" font-size="13.5" fill="#ece8dc" text-anchor="start" font-weight="600" data-en="hole 1 is at this end, on the clear LED’s side" data-es="agujero 1: en este extremo, junto al LED transparente">hole 1 is at this end, on the clear LED’s side</text>
+</svg>
+<figcaption><span class="lang-en">The socket is at the end away from the USB-C. Seen with the screen on top, hole 1 is at the clear LED's end. Counted from the wrong end, the GND wire would land on 5VIN.</span><span class="lang-es">El zócalo está en el extremo opuesto al USB-C. Visto con la pantalla arriba, el agujero 1 está en el extremo del LED transparente. Contando desde el otro extremo, el cable de GND acabaría en 5VIN.</span></figcaption>
+</figure>
+<figure class="wiring-fig">
+<h3><span class="lang-en">Trigger on the <span class="nowrap">16-hole</span> socket</span><span class="lang-es">Gatillo en el zócalo de 16 agujeros</span></h3>
+<svg viewBox="0 0 400 486" role="img" aria-label="Trigger button: one leg to G7, hole 4 of the other row, the diagonal leg to GND, hole 1." data-en-aria-label="Trigger button: one leg to G7, hole 4 of the other row, the diagonal leg to GND, hole 1." data-es-aria-label="Pulsador de gatillo: una pata a G7, agujero 4 de la otra fila, la pata en diagonal a GND, agujero 1.">
+<rect x="144" y="50" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="144" y="102" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="236" y="50" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="236" y="102" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="158" y="38" width="84" height="84" rx="6" fill="#2a2c27" stroke="#6f6c63" stroke-width="1.5"/><circle cx="200" cy="80" r="22" fill="#1e211c" stroke="#a29f94" stroke-width="2"/>
+<text x="200" y="146" font-size="13" fill="#c9c5b9" text-anchor="middle" font-weight="600" data-en="4-leg button:" data-es="Pulsador de 4 patas:">4-leg button:</text>
+<text x="200" y="163" font-size="13" fill="#c9c5b9" text-anchor="middle" font-weight="600" data-en="two diagonal legs" data-es="dos patas en diagonal">two diagonal legs</text>
+<path d="M14 272a20 20 0 0 1 20-20h332a20 20 0 0 1 20 20v190a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z" fill="#3a3c36"/>
+<rect x="26" y="256" width="348" height="170" rx="3" fill="#23261f"/>
+<rect x="32" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="49" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G5</text>
+<rect x="74" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="91" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G4</text>
+<rect x="116" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="133" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G6</text>
+<rect x="158" y="262" width="34" height="32" rx="3" fill="#ffd464"/>
+<text x="175" y="283" font-size="13" fill="#0d0e0c" text-anchor="middle" font-weight="700">G7</text>
+<rect x="200" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="217" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G43</text>
+<rect x="242" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="259" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G44</text>
+<rect x="284" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="301" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G2</text>
+<rect x="326" y="262" width="34" height="32" rx="3" fill="#34372f"/>
+<text x="343" y="283" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="600">G3</text>
+<rect x="32" y="316" width="34" height="36" rx="3" fill="#ece8dc"/>
+<text x="49" y="339" font-size="12.5" fill="#0d0e0c" text-anchor="middle" font-weight="700">GND</text>
+<text x="49" y="370" font-size="13" fill="#ece8dc" text-anchor="middle" font-weight="700">1</text>
+<rect x="74" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="91" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">5V</text>
+<text x="91" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">2</text>
+<rect x="116" y="316" width="34" height="36" rx="3" fill="#34372f"/>
+<text x="133" y="339" font-size="12.5" fill="#a29f94" text-anchor="middle" font-weight="700">G0</text>
+<text x="133" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">3</text>
+<rect x="158" y="316" width="34" height="36" rx="3" fill="#34372f"/>
+<text x="175" y="339" font-size="12.5" fill="#a29f94" text-anchor="middle" font-weight="700">G1</text>
+<text x="175" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">4</text>
+<rect x="200" y="316" width="34" height="36" rx="3" fill="#34372f"/>
+<text x="217" y="339" font-size="12.5" fill="#a29f94" text-anchor="middle" font-weight="700">G8</text>
+<text x="217" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">5</text>
+<rect x="242" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="259" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">BAT</text>
+<text x="259" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">6</text>
+<rect x="284" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="301" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">3V3</text>
+<text x="301" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">7</text>
+<rect x="326" y="316" width="34" height="36" rx="3" fill="#c4392f"/>
+<text x="343" y="339" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">5VIN</text>
+<text x="343" y="370" font-size="13" fill="#a29f94" text-anchor="middle" font-weight="500">8</text>
+<text x="200" y="397" font-size="13.5" fill="#ece8dc" text-anchor="middle" font-weight="600" data-en="Back of the stick, sticker facing you" data-es="Trasera del stick, pegatina hacia ti">Back of the stick, sticker facing you</text>
+<text x="200" y="415" font-size="13" fill="#ff6b5e" text-anchor="middle" font-weight="700" data-en="Red = power: leave empty" data-es="Rojo = corriente: déjalo libre">Red = power: leave empty</text>
+<rect x="150" y="440" width="100" height="42" rx="4" fill="#ece8dc"/><rect x="162" y="452" width="76" height="30" fill="#a29f94"/>
+<text x="137" y="466" font-size="13" fill="#ece8dc" text-anchor="end" font-weight="500" data-en="Grove port" data-es="Puerto Grove">Grove port</text>
+<text x="263" y="466" font-size="13" fill="#ece8dc" text-anchor="start" font-weight="500" data-en="USB-C end" data-es="Lado USB-C">USB-C end</text>
+<path d="M256 106H290V236H175V262" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M256 106H290V236H175V262" fill="none" stroke="#ffd464" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144 54H20V306H49V316" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M144 54H20V306H49V316" fill="none" stroke="#ece8dc" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="49" cy="316" r="5" fill="#ece8dc" stroke="#171915" stroke-width="1.5"/>
+<circle cx="175" cy="262" r="5" fill="#ffd464" stroke="#171915" stroke-width="1.5"/>
+<text x="28" y="200" font-size="13.5" fill="#ece8dc" text-anchor="start" font-weight="600" data-en="to GND, hole 1" data-es="a GND, agujero 1">to GND, hole 1</text>
+<text x="298" y="180" font-size="13.5" fill="#ffd464" text-anchor="start" font-weight="600" data-en="to G7" data-es="a G7">to G7</text>
+</svg>
+<figcaption><span class="lang-en">One side of the button to G7, hole 4 of the other row, the other to GND in hole 1, shared with the knob. One 2×8 plug can then carry the knob and the trigger together.</span><span class="lang-es">Un lado del pulsador a G7, agujero 4 de la otra fila, y el otro al GND del agujero 1, compartido con el mando. Así un solo conector de 2×8 lleva el mando y el gatillo.</span></figcaption>
+</figure>
+<figure class="wiring-fig">
+<h3><span class="lang-en">Trigger on the 4-pin Grove port</span><span class="lang-es">Gatillo en el puerto Grove de 4 pines</span></h3>
+<svg viewBox="0 0 400 404" role="img" aria-label="Trigger button on the Grove port: one leg to GND, the diagonal leg to G9. Never to 5V." data-en-aria-label="Trigger button on the Grove port: one leg to GND, the diagonal leg to G9. Never to 5V." data-es-aria-label="Pulsador de gatillo en el puerto Grove: una pata a GND, la pata en diagonal a G9. Nunca a 5V.">
+<rect x="144" y="50" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="144" y="102" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="236" y="50" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="236" y="102" width="20" height="8" rx="1" fill="#b9bcc0"/>
+<rect x="158" y="38" width="84" height="84" rx="6" fill="#2a2c27" stroke="#6f6c63" stroke-width="1.5"/><circle cx="200" cy="80" r="22" fill="#1e211c" stroke="#a29f94" stroke-width="2"/>
+<text x="200" y="146" font-size="13" fill="#c9c5b9" text-anchor="middle" font-weight="600" data-en="4-leg button:" data-es="Pulsador de 4 patas:">4-leg button:</text>
+<text x="200" y="163" font-size="13" fill="#c9c5b9" text-anchor="middle" font-weight="600" data-en="two diagonal legs" data-es="dos patas en diagonal">two diagonal legs</text>
+<rect x="40" y="214" width="320" height="158" rx="18" fill="#3a3c36"/><rect x="84" y="238" width="232" height="72" rx="5" fill="#ece8dc"/><rect x="94" y="248" width="212" height="52" rx="3" fill="#c9c5b9"/>
+<rect x="102" y="254" width="44" height="40" rx="3" fill="#0d0e0c"/>
+<text x="124" y="279" font-size="13" fill="#ece8dc" text-anchor="middle" font-weight="700">GND</text>
+<circle cx="124" cy="328" r="6" fill="#111" stroke="#a29f94" stroke-width="1"/>
+<text x="124" y="352" font-size="12" fill="#c9c5b9" text-anchor="middle" font-weight="500" data-en="black" data-es="negro">black</text>
+<rect x="154" y="254" width="44" height="40" rx="3" fill="#c4392f"/>
+<text x="176" y="279" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">5V</text>
+<circle cx="176" cy="328" r="6" fill="#c4392f" stroke="#a29f94" stroke-width="1"/>
+<text x="176" y="352" font-size="12" fill="#c9c5b9" text-anchor="middle" font-weight="500" data-en="red" data-es="rojo">red</text>
+<rect x="206" y="254" width="44" height="40" rx="3" fill="#ffd464"/>
+<text x="228" y="279" font-size="13" fill="#0d0e0c" text-anchor="middle" font-weight="700">G9</text>
+<circle cx="228" cy="328" r="6" fill="#ffd464" stroke="#a29f94" stroke-width="1"/>
+<text x="228" y="352" font-size="12" fill="#c9c5b9" text-anchor="middle" font-weight="500" data-en="yellow" data-es="amarillo">yellow</text>
+<rect x="258" y="254" width="44" height="40" rx="3" fill="#6f6c63"/>
+<text x="280" y="279" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">G10</text>
+<circle cx="280" cy="328" r="6" fill="#f3f3f3" stroke="#a29f94" stroke-width="1"/>
+<text x="280" y="352" font-size="12" fill="#c9c5b9" text-anchor="middle" font-weight="500" data-en="white" data-es="blanco">white</text>
+<path d="M144 54H60V230H124V254" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M144 54H60V230H124V254" fill="none" stroke="#ece8dc" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M256 106H300V230H228V254" fill="none" stroke="#171915" stroke-width="8.5"/><path d="M256 106H300V230H228V254" fill="none" stroke="#ffd464" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="124" cy="254" r="5" fill="#ece8dc" stroke="#171915" stroke-width="1.5"/>
+<circle cx="228" cy="254" r="5" fill="#ffd464" stroke="#171915" stroke-width="1.5"/>
+<text x="68" y="200" font-size="13.5" fill="#ece8dc" text-anchor="start" font-weight="600" data-en="to GND" data-es="a GND">to GND</text>
+<text x="308" y="200" font-size="13.5" fill="#ffd464" text-anchor="start" font-weight="600" data-en="to G9" data-es="a G9">to G9</text>
+<text x="200" y="394" font-size="13.5" fill="#ece8dc" text-anchor="middle" font-weight="600" data-en="Bottom end, sticker facing you" data-es="Extremo inferior, pegatina hacia ti">Bottom end, sticker facing you</text>
+</svg>
+<figcaption><span class="lang-en">One side of the button to GND, the other to G9 (G10 works too), never to 5V. A microswitch at the trigger works the same: COM to GND, NO to G9. Only a trigger goes on this port: G9 and G10 both fire shots.</span><span class="lang-es">Un lado del pulsador a GND y el otro a G9 (G10 también vale), nunca a 5V. Un microinterruptor en el gatillo funciona igual: COM a GND, NO a G9. En este puerto solo va un gatillo: G9 y G10 disparan los dos.</span></figcaption>
+</figure>
+    </div>
+    <div class="wiring-checks">
+      <div>
+        <h3><span class="lang-en">Before switching on</span><span class="lang-es">Antes de encender</span></h3>
+        <ol class="diy-steps lang-en">
+          <li><b>Start from hole 1.</b> Counted from the wrong end, the GND wire would land on 5VIN.</li>
+          <li><b>Find the GND row.</b> Only one of the two holes at that end is GND; the other is G5. With the stick off, a multimeter on continuity beeps between the GND hole and the Grove port's GND, its leftmost pin with the sticker facing you.</li>
+          <li><b>No multimeter?</b> If G1 and G8 in KNOB TEST never change as you turn, switch off and move the plug to the other row, same columns. The wrong row has no power on it.</li>
+        </ol>
+        <ol class="diy-steps lang-es">
+          <li><b>Empieza por el agujero 1.</b> Contando desde el otro extremo, el cable de GND acabaría en 5VIN.</li>
+          <li><b>Encuentra la fila de GND.</b> De los dos agujeros de ese extremo solo uno es GND; el otro es G5. Con el stick apagado, un multímetro en continuidad pita entre el agujero de GND y el GND del puerto Grove, su pin de la izquierda con la pegatina hacia ti.</li>
+          <li><b>¿Sin multímetro?</b> Si G1 y G8 no cambian nunca en KNOB TEST al girar, apaga y pasa el conector a la otra fila, en las mismas columnas. La fila equivocada no lleva corriente.</li>
+        </ol>
+      </div>
+      <div>
+        <h3><span class="lang-en">Then, in KNOB TEST</span><span class="lang-es">Después, en KNOB TEST</span></h3>
+        <ol class="diy-steps lang-en">
+          <li><b>Open it on the stick.</b> With the phone's 360 VIEW not connected, KNOB TEST takes TURRET's place on the stick's menu.</li>
+          <li><b>Choose 20 or 30</b> with B, whichever counts one per click you feel.</li>
+          <li><b>Turning up must count +.</b> If it counts down, choose 20 REV or 30 REV, or swap the two outer pins.</li>
+          <li><b>Back to 0 before each START.</b> The app's turret starts at 0 every time, so put the knob back on its own 0.</li>
+        </ol>
+        <ol class="diy-steps lang-es">
+          <li><b>Ábrelo en el stick.</b> Con la VISTA 360 del móvil sin conectar, KNOB TEST ocupa el lugar de TURRET en el menú del stick.</li>
+          <li><b>Elige 20 o 30</b> con B, el que cuente uno por cada clic que notas.</li>
+          <li><b>Girar hacia arriba debe contar +.</b> Si cuenta hacia abajo, elige 20 REV o 30 REV, o intercambia los dos pines exteriores.</li>
+          <li><b>Vuelve a 0 antes de cada START.</b> La torreta de la app empieza en 0 cada vez, así que deja el mando en su 0.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 360 FAQ ============ -->
 <section class="section" id="faq360">
   <div class="container two-col">
     <div>
-      <span class="kicker" data-en="04 · Questions" data-es="04 · Preguntas">04 · Questions</span>
+      <span class="kicker" data-en="05 · Questions" data-es="05 · Preguntas">05 · Questions</span>
       <h2><span class="lang-en">360 View questions.</span><span class="lang-es">Preguntas sobre Vista 360.</span></h2>
     </div>
     <div class="faq">
