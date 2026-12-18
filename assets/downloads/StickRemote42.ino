@@ -11,7 +11,31 @@
  * reorders it, makes a click of B leave SHOOT and MAGNIFICATION, steps MAGNIFICATION along a list, and
  * dims the screen and then switches the stick off when nobody touches it (AUTO POWER OFF, below).
  * 4.0 adds ZERO GYRO: with the rifle rested, the phone measures its gyro's own error while both screens
- * count down (ZERO GYRO, below).
+ * count down (ZERO GYRO, below). 4.1 adds TURRET: the scope's elevation turret in the phone's Field Target,
+ * a click at a time (TURRET, below). 4.2 adds the KNOB: an EC11 rotary encoder under a 3D-printed turret, each
+ * of its clicks a click of that same turret (KNOB, below). The TURRET menu stays as it was.
+ *
+ * KNOB (4.2)
+ *   A bare EC11: no power, no resistors, the ESP32's own pull-ups do. Its three pins in a row go to the 16-hole
+ *   socket at the end away from the USB-C. Held with the sticker facing you and the socket up, in the row that
+ *   starts with GND, from the left: the middle pin (C) to hole 1 GND, the outer two to hole 4 G1 and hole 5
+ *   G8, either way round. NEVER holes 2, 6, 7 or 8: they carry power. The two pins on the EC11's other side are
+ *   its push button, not used. The trigger may share the plug: on G7, right beside G1 (TRIGGER BUTTON, below).
+ *   With the phone playing the turret, the knob turns it on EVERY screen, SHOOT included, as a real one
+ *   would; TURRET's A and B work beside it. Clicks go out in 4.1's LIVE byte, so the app needs no change.
+ *   With no phone range, KNOB TEST is on the menu in TURRET's place: the clicks counted, the two contacts, A to
+ *   count from 0 and B for the kind of EC11 and which way is up (REV = the other way). One click felt must
+ *   count one: if it takes two, choose 30; if one counts two, choose 20. Both are kept. The phone's turret is
+ *   at 0 at every START, so put the knob back on its own 0 before one.
+ *   No knob: nothing changes from 4.1 but that menu item.
+ *
+ * TURRET (4.1)
+ *   On the menu only while the phone says its Field Target is played with the turret ("turret on", sent
+ *   after "live on"; the 360 VIEW's SETTINGS has the switch). B = LEFT / RIGHT, A = one click that way, held
+ *   = a click every 60 ms, RIGHT = up. The phone shows the dial and plays the click. The wired trigger
+ *   fires on this screen too, so there is no need to leave it to shoot.
+ *   Nothing but a trigger may go on the Grove port: G10 is read as a second one, so a knob wired there would
+ *   fire shots. The KNOB (4.2) is on the other socket.
  *
  * ZERO GYRO (4.0)
  *   A on the menu's ZERO GYRO tells the phone (LIVE flag bit 4) to measure its gyro's error. The phone
@@ -31,6 +55,8 @@
  *   A push button between the Grove port's GND and G9 or G10 (either: both are watched). Pins counted
  *   from the GND end: 0 GND, 1 5V -- NEVER wire the button to it -- 2 G9, 3 G10. With a Grove cable:
  *   black = GND, yellow = G9. A 4-leg button switches between DIAGONALLY opposite legs.
+ *   Or, since 4.2, on the 16-hole socket with the KNOB: the button between G7 -- hole 4 of the other row, right
+ *   beside the knob's G1 -- and the GND in hole 1, which the two share. All three pins are always watched.
  *   It fires whenever the phone's 360 RANGE is listening, on every screen (not only SHOOT): a trigger
  *   is only ever for shooting. The shot goes out as A's does. Debounced over TRIGGER_DEBOUNCE_US.
  *
@@ -53,6 +79,8 @@
  *     ZERO GYRO       A, with the rifle resting still: the phone measures its gyro's error, both screens
  *                     count down 5 s, then READY (4.0). A again cancels
  *     SHOOT           A fires on the 360 RANGE; a click of B is back to the menu (3.9; before, it fired)
+ *     TURRET          B = LEFT / RIGHT, A = one click of the elevation turret (4.1; only while the phone
+ *                     plays Field Target with it). With no phone range it is KNOB TEST (4.2)
  *     RETICLE ON/OFF  A shows or hides the red cross and its circle (straight from the menu)
  *     MOVE RETICLE    B = next direction (UP RIGHT DOWN LEFT), A = move the red cross 1 px
  *     TURN RETICLE    B = LEFT / RIGHT, A = turn the red cross 0.1 degree
@@ -60,7 +88,8 @@
  *     MAGNIFICATION   A = the next magnification on the phone's list, the lowest after the highest;
  *                     a click of B is back to the menu (3.9; before, B = UP / DOWN and A = 1x)
  *   Inside any of them, hold B = back to the menu. Holding A repeats in MOVE / TURN / CIRCLE: every
- *   60 ms and faster after 1.5 s. MAGNIFICATION takes one step a press.
+ *   60 ms and faster after 1.5 s -- TURRET too, but always a click at a time. MAGNIFICATION takes one step
+ *   a press. The menu shows eight rows and scrolls when there are nine.
  *   - Every item needs the phone's 360 RANGE with its M5Stick trigger. Until it connects they are
  *     grey: B still steps through them (3.4 skipped grey items, so with no phone B seemed dead), and
  *     A on one says what is missing. The phone opening the range opens the menu on START/EXIT (before
@@ -73,20 +102,22 @@
  *     s | status        a status line
  *     live on | off     the stick as the 360 RANGE's remote: see LIVE below
  *     cal <n>           ZERO GYRO's countdown from the phone: n seconds left, 0 = READY, -1 = cancelled (4.0)
+ *     turret on | off   the menu has TURRET, or not (4.1). Off until the phone says on, and again once the
+ *                       link drops
  *   Anything else, the recorder's commands included, answers "#error unknown command".
  *
- * LIVE: THE STICK AS THE 360 RANGE'S REMOTE (3.4's 8 bytes, two more since 3.7)
+ * LIVE: THE STICK AS THE 360 RANGE'S REMOTE (3.4's 8 bytes, two more since 3.7, one more since 4.1)
  *   "live on" makes the menu's items work for as long as the link stays up. Each change goes out at
- *   once as a 10-byte LIVE (49f40005) notification, and once a second without one, so the phone
+ *   once as an 11-byte LIVE (49f40005) notification, and once a second without one, so the phone
  *   always shows the screen the stick is on:
  *     0  sequence
  *     1  flags: bit 0 fired, bit 1 show/hide the cross, bit 3 START/EXIT (3.9), bit 4 ZERO GYRO (4.0) --
  *        each since the last
  *        packet (bit 2, centre, is 3.6's and no longer sent)
- *     2  screen: 0 SHOOT, 1 MOVE, 2 TURN, 3 anything else, 4 CIRCLE, 6 MAGNIFICATION (3 stays "else" for
- *        older apps, which read 6 as "else" too; 5 was 3.7's WIND and is no longer sent)
+ *     2  screen: 0 SHOOT, 1 MOVE, 2 TURN, 3 anything else, 4 CIRCLE, 6 MAGNIFICATION, 7 TURRET (3 stays
+ *        "else" for older apps, which read 6 and 7 as "else" too; 5 was 3.7's WIND and is no longer sent)
  *     3  direction: MOVE 0-3 = UP RIGHT DOWN LEFT, TURN 0 = LEFT, 1 = RIGHT, CIRCLE 0 = SMALLER, 1 = BIGGER,
- *        MAGNIFICATION 2 = NEXT since 3.9 (3.7 and 3.8: 0 = DOWN, 1 = UP)
+ *        MAGNIFICATION 2 = NEXT since 3.9 (3.7 and 3.8: 0 = DOWN, 1 = UP), TURRET 0 = LEFT, 1 = RIGHT
  *     4  int8 the cross's move since the last packet, screen px, x right
  *     5  int8 the same, y down
  *     6  int8 the cross's turn since the last packet, tenths of a degree, + = clockwise
@@ -94,7 +125,8 @@
  *     8  always 0 since 3.9 (3.7's MAX WIND change; kept so byte 9 stays where the app reads it)
  *     9  int8 the magnification change since the last packet: with NEXT, how many steps along the
  *        phone's list; before 3.9, whole x, + = more (3.7)
- *   An app older than 3.7 reads the first 8 and ignores the rest. "live off" or the link dropping ends it.
+ *    10  int8 the elevation turret's clicks since the last packet, + = RIGHT = up (4.1)
+ *   An older app reads the bytes it knows and ignores the rest. "live off" or the link dropping ends it.
  *
  * Bluetooth callbacks only queue the command text for loop() to run.
  */
@@ -103,8 +135,9 @@
 #include <Preferences.h>
 #include <NimBLEDevice.h>
 #include <esp_timer.h>
+#include <driver/gpio.h>
 
-static constexpr const char* FIRMWARE = "StickRemote 4.0";
+static constexpr const char* FIRMWARE = "StickRemote 4.2";
 
 // ------------------------------------------------------------------ Bluetooth
 
@@ -124,7 +157,7 @@ static constexpr uint8_t     BRIGHTNESS      = 48;
 static constexpr uint32_t    B_HOLD_MS       = 900;              // hold B this long: back to the menu, or turn the screen
 static constexpr int64_t     INFO_SHOW_US    = 4000000;          // a note replaces the menu's hint this long
 static constexpr int64_t     LIVE_HEARTBEAT_US = 1000000;        // a LIVE packet at least this often
-static constexpr size_t      LIVE_BYTES      = 10;
+static constexpr size_t      LIVE_BYTES      = 11;
 static constexpr uint8_t     LIVE_FIRE       = 0x01;             // fired since the last packet
 static constexpr uint8_t     LIVE_RETICLE    = 0x02;             // show / hide the red cross
 static constexpr uint8_t     LIVE_START_EXIT = 0x08;             // START the range from its setup, or EXIT it (3.9)
@@ -139,8 +172,9 @@ static constexpr int64_t     OFF_AFTER_US      = 5LL * 60 * 1000000;    // 5 min
 static constexpr int64_t     OFF_AFTER_LIVE_US = 15LL * 60 * 1000000;   // ...15 while the phone's range is
 static constexpr int64_t     OFF_WARN_US       = 30LL * 1000000;        // the last 30 s count down on screen
 static constexpr uint8_t     DIM_BRIGHTNESS    = 6;
-// The trigger button on the Grove port (3.8): to GND, read with the ESP32's pull-ups.
-static constexpr uint8_t     TRIGGER_PINS[2] = { 9, 10 };
+// The trigger button, on the Grove port (3.8) or on the 16-hole socket's G7 (4.2): to GND, read with the
+// ESP32's pull-ups.
+static constexpr uint8_t     TRIGGER_PINS[3] = { 9, 10, 7 };
 static constexpr int64_t     TRIGGER_DEBOUNCE_US = 20000;        // a contact must read the same this long to count
 static constexpr int16_t     NUDGE_FAST_PX   = 5;                // MOVE's fast step
 static constexpr int16_t     TURN_FAST_TENTHS = 5;               // TURN's: 0.5 degree, the phone's turn keys' own
@@ -148,18 +182,29 @@ static constexpr int16_t     CIRCLE_FAST_PX  = 5;                // CIRCLE's fas
 static const char* const     DIR_NAMES[4]    = { "UP", "RIGHT", "DOWN", "LEFT" };
 static const char* const     TURN_NAMES[2]   = { "LEFT", "RIGHT" };
 static const char* const     CIRCLE_NAMES[2] = { "SMALLER", "BIGGER" };
+static const char* const     TURRET_NAMES[2] = { "LEFT", "RIGHT" };
+// The turret knob (4.2): an EC11 encoder's two contacts, to GND, read with the ESP32's pull-ups.
+static constexpr uint8_t     KNOB_PIN_A      = 1;
+static constexpr uint8_t     KNOB_PIN_B      = 8;
+static constexpr int64_t     KNOB_DRAW_US    = 80000;            // a turning knob redraws no oftener than this
+// KNOB TEST's B: an EC11 of 20 (or 24) clicks a turn goes through all four states of its contacts from one
+// click to the next, one of 30 through two. Then the same turned the other way.
+static const char* const     KNOB_NAMES[4]   = { "20", "30", "20 REV", "30 REV" };
 // MAGNIFICATION's direction byte since 3.9: each step is the next on the phone's list, not 1x up or down.
 static constexpr uint8_t     LIVE_MAG_NEXT   = 2;
 
-// The menu, top to bottom. Every item drives the phone's 360 RANGE, so needs it live.
-enum MenuItem : uint8_t { ITEM_START, ITEM_ZERO, ITEM_SHOOT, ITEM_RETICLE, ITEM_MOVE, ITEM_TURN, ITEM_CIRCLE, ITEM_MAG, MENU_ITEMS };
+// The menu, top to bottom. Every item drives the phone's 360 RANGE, so needs it live. TURRET is on it only
+// while the phone asks for it; without the range its place is KNOB TEST (itemShown).
+enum MenuItem : uint8_t { ITEM_START, ITEM_ZERO, ITEM_SHOOT, ITEM_TURRET, ITEM_RETICLE, ITEM_MOVE, ITEM_TURN, ITEM_CIRCLE, ITEM_MAG, MENU_ITEMS };
 static const char* const     ITEM_NAMES[MENU_ITEMS] = {
-  "START/EXIT", "ZERO GYRO", "SHOOT", "RETICLE ON/OFF", "MOVE RETICLE", "TURN RETICLE", "CIRCLE SIZE", "MAGNIFICATION" };
+  "START/EXIT", "ZERO GYRO", "SHOOT", "TURRET", "RETICLE ON/OFF", "MOVE RETICLE", "TURN RETICLE", "CIRCLE SIZE", "MAGNIFICATION" };
+// How many rows the 135 px screen holds, 14 px apart; with more, the menu scrolls.
+static constexpr uint8_t     MENU_ROWS       = 8;
 
 // ------------------------------------------------------------------ state
 
 // What the screen shows and the buttons do.
-enum class Screen { MENU, SHOOT, MOVE, TURN, CIRCLE, MAG, ZERO };
+enum class Screen { MENU, SHOOT, TURRET, MOVE, TURN, CIRCLE, MAG, ZERO, KNOB };
 
 struct CommandMsg {
   char text[64];
@@ -186,6 +231,16 @@ static int16_t  liveTurn = 0;           // its turn not yet sent, tenths of a de
 static uint8_t  circleDir = 1;          // CIRCLE's, an index into CIRCLE_NAMES
 static int16_t  liveCircle = 0;         // the circle's radius change not yet sent, px, + = bigger
 static int16_t  liveMag = 0;            // the magnification change not yet sent, x, + = more
+static bool     turretShown = false;    // the phone plays with the turret ("turret on"), so the menu has it
+static uint8_t  turretDir = 1;          // TURRET's, an index into TURRET_NAMES
+static int16_t  liveTurret = 0;         // the turret's clicks not yet sent, + = RIGHT = up
+// The knob's place in contact changes since switched on, kept by its interrupt: its last two bits are the
+// contacts' state (knobPhase), so a change missed is made good at the next one.
+static volatile int32_t knobPlace = 0;
+static int32_t  knobCentre = 0;         // the place of the click it is in
+static bool     knobHalf = false;       // the 30 kind: two changes a click, not four
+static bool     knobReverse = false;    // which way is up
+static int32_t  knobCount = 0;          // the clicks since KNOB TEST's A last set 0, + = up
 static int      calLeft = -1;           // ZERO GYRO's seconds left as the phone last sent them; -1 = none yet
 static int64_t  calMovedUs = 0;         // when the count last started again (the rifle moved)
 static bool     liveDirty = false;      // screen or direction changed since the last packet
@@ -323,9 +378,14 @@ static void openScreen(Screen s) {
   liveDirty = true;
 }
 
+/** Whether the menu has [item] now: all of them, but TURRET only while the phone asks for it, or as KNOB TEST. */
+static bool itemShown(uint8_t item) {
+  return item != ITEM_TURRET || turretShown || !remoteOn();
+}
+
 /** Back to the menu, on [item]. */
 static void openMenu(uint8_t item) {
-  menuItem = item;
+  menuItem = itemShown(item) ? item : (uint8_t)ITEM_SHOOT;
   openScreen(Screen::MENU);
 }
 
@@ -338,6 +398,7 @@ static void startLive() {
   liveTurn = 0;
   liveCircle = 0;
   liveMag = 0;
+  liveTurret = 0;
   liveFires = 0;
   openMenu(ITEM_START);              // the range opens on its setup page, waiting to be started
   statusDirty = true;
@@ -369,6 +430,11 @@ static void resize(int16_t px) {
   liveCircle += circleDir == 1 ? px : -px;
 }
 
+/** TURRET: [clicks] more the way chosen, for the next packet. */
+static void clickTurret(int16_t clicks) {
+  liveTurret += turretDir == 1 ? clicks : -clicks;
+}
+
 /**
  * The stepping screens: a step on the press, then while A stays down, a step every [repeatUs] from
  * NUDGE_HOLD_US on, [fast] a step after NUDGE_FAST_US. Only a press made on this screen repeats: the A
@@ -396,6 +462,7 @@ static uint8_t liveScreenCode() {
     case Screen::TURN:   return 2;
     case Screen::CIRCLE: return 4;
     case Screen::MAG:    return 6;
+    case Screen::TURRET: return 7;
     default:             return 3;
   }
 }
@@ -406,6 +473,7 @@ static uint8_t liveDirCode() {
     case Screen::TURN:   return turnDir;
     case Screen::CIRCLE: return circleDir;
     case Screen::MAG:    return LIVE_MAG_NEXT;
+    case Screen::TURRET: return turretDir;
     default:             return liveDir;
   }
 }
@@ -423,9 +491,9 @@ static int8_t takeInt8(int16_t& v) {
 static void sendLive(int64_t nowUs) {
   if (!liveOn || !bleConnected || liveChr == nullptr) return;
   const bool news = liveFlags != 0 || liveDx != 0 || liveDy != 0 || liveTurn != 0 || liveCircle != 0 ||
-                    liveMag != 0 || liveDirty;
+                    liveMag != 0 || liveTurret != 0 || liveDirty;
   if (!news && nowUs - lastLiveUs < LIVE_HEARTBEAT_US) return;
-  int16_t dx = liveDx, dy = liveDy, dt = liveTurn, dc = liveCircle, dm = liveMag;
+  int16_t dx = liveDx, dy = liveDy, dt = liveTurn, dc = liveCircle, dm = liveMag, dk = liveTurret;
   uint8_t p[LIVE_BYTES];
   p[0] = liveSeq;
   p[1] = liveFlags;
@@ -437,6 +505,7 @@ static void sendLive(int64_t nowUs) {
   p[7] = (uint8_t)takeInt8(dc);
   p[8] = 0;                          // 3.7's MAX WIND
   p[9] = (uint8_t)takeInt8(dm);
+  p[10] = (uint8_t)takeInt8(dk);
   if (!liveChr->notify(p, LIVE_BYTES, bleConnHandle)) return;
   lastLiveUs = nowUs;
   ++liveSeq;
@@ -446,6 +515,7 @@ static void sendLive(int64_t nowUs) {
   liveTurn = dt;
   liveCircle = dc;
   liveMag = dm;
+  liveTurret = dk;
   liveDirty = false;
 }
 
@@ -478,6 +548,18 @@ static void showCalibration(int n) {
   }
 }
 
+/** The phone plays with the turret, or not (4.1): TURRET comes onto the menu, or goes -- its screen too. */
+static void showTurret(bool on) {
+  if (turretShown == on) return;
+  turretShown = on;
+  if (on) return;
+  liveTurret = 0;
+  if (screen == Screen::TURRET || menuItem == ITEM_TURRET) {
+    if (screen == Screen::MENU || screen == Screen::TURRET) openMenu(ITEM_SHOOT);
+    else menuItem = ITEM_SHOOT;
+  }
+}
+
 static void handleCommand(const char* cmd, Print& out) {
   if (strcmp(cmd, "s") == 0 || strcmp(cmd, "status") == 0) {
     printStatus(out);
@@ -487,6 +569,9 @@ static void handleCommand(const char* cmd, Print& out) {
   } else if (strncmp(cmd, "cal ", 4) == 0) {
     showCalibration(atoi(cmd + 4));
     out.print("#ok cal\n#end\n");
+  } else if (strcmp(cmd, "turret on") == 0 || strcmp(cmd, "turret off") == 0) {
+    showTurret(strcmp(cmd, "turret on") == 0);
+    out.print("#ok turret\n#end\n");
   } else if (strcmp(cmd, "live off") == 0) {
     liveOn = false;                  // loop() leaves any range screen
     statusDirty = true;
@@ -625,18 +710,34 @@ static void drawMenu(lgfx::LovyanGFX& g) {
   g.setCursor(4, 4);
   g.print("MENU");
   g.setTextSize(2);
-  const uint16_t color = remoteOn() ? TFT_WHITE : TFT_DARKGREY;
   // Eight rows 14 px apart (4.0; seven 15 apart before): the size-2 font draws 14 px of its 16, so they
-  // just meet, and the last ends above the bottom line, where the hint goes.
+  // just meet, and the last ends above the bottom line, where the hint goes. With TURRET there are nine
+  // (4.1), so the rows scroll just far enough to keep the chosen one on show.
+  uint8_t shown[MENU_ITEMS];
+  uint8_t count = 0, chosenRow = 0;
   for (uint8_t k = 0; k < MENU_ITEMS; ++k) {
-    const int y = 12 + 14 * k;
+    if (!itemShown(k)) continue;
+    if (k == menuItem) chosenRow = count;
+    shown[count++] = k;
+  }
+  const uint8_t first = chosenRow >= MENU_ROWS ? (uint8_t)(chosenRow - MENU_ROWS + 1) : 0;
+  if (count > MENU_ROWS) {             // which way the hidden row is, beside MENU
+    g.setTextSize(1);
+    g.setCursor(34, 4);
+    g.print(first > 0 ? "^ more" : "v more");
+    g.setTextSize(2);
+  }
+  for (uint8_t row = first; row < count && row < first + MENU_ROWS; ++row) {
+    const uint8_t k = shown[row];
+    const int y = 12 + 14 * (row - first);
     const bool chosen = k == menuItem;
     const uint16_t back = chosen ? TFT_NAVY : TFT_BLACK;
     if (chosen) g.fillRect(0, y, g.width(), 14, back);
-    g.setTextColor(color, back);
+    const bool test = k == ITEM_TURRET && !remoteOn();       // the one item that works without the range
+    g.setTextColor(remoteOn() || test ? TFT_WHITE : TFT_DARKGREY, back);
     g.setCursor(4, y);
     g.print(chosen ? "> " : "  ");
-    g.print(ITEM_NAMES[k]);
+    g.print(test ? "KNOB TEST" : ITEM_NAMES[k]);
   }
 }
 
@@ -688,6 +789,38 @@ static void drawTo(lgfx::LovyanGFX& g) {
       g.print(line);
       hint1 = "A or the trigger: fire";
       hint2 = "B: menu";
+      break;
+    case Screen::TURRET:
+      drawTitle(g, "TURRET", TFT_YELLOW);
+      g.setTextSize(4);
+      g.setTextColor(TFT_WHITE, TFT_BLACK);
+      g.setCursor(4, 36);
+      g.print(TURRET_NAMES[turretDir]);
+      g.setTextSize(2);
+      g.setTextColor(TFT_CYAN, TFT_BLACK);
+      g.setCursor(150, 43);
+      g.print(turretDir == 1 ? "UP" : "DOWN");
+      drawChoices(g, 84, TURRET_NAMES, 2, turretDir);
+      hint1 = "A: one click     hold A: repeat";
+      hint2 = "B: left/right    hold B: menu";
+      break;
+    case Screen::KNOB:
+      drawTitle(g, "KNOB TEST", TFT_YELLOW);
+      g.setTextSize(4);
+      g.setTextColor(TFT_WHITE, TFT_BLACK);
+      g.setCursor(4, 36);
+      snprintf(line, sizeof(line), "%+ld", (long)knobCount);
+      g.print(line);
+      // The contacts, for finding a loose wire: each must go on and off as the knob turns.
+      g.setTextSize(1);
+      g.setTextColor(TFT_CYAN, TFT_BLACK);
+      g.setCursor(150, 40);
+      g.print(digitalRead(KNOB_PIN_A) == LOW ? "G1: on" : "G1: off");
+      g.setCursor(150, 54);
+      g.print(digitalRead(KNOB_PIN_B) == LOW ? "G8: on" : "G8: off");
+      drawChoices(g, 84, KNOB_NAMES, 4, (knobReverse ? 2 : 0) + (knobHalf ? 1 : 0));
+      hint1 = "A: count from 0  turning up must go +";
+      hint2 = "B: 20/30/REV     hold B: menu";
       break;
     case Screen::MOVE:
       drawTitle(g, "MOVE", TFT_YELLOW);
@@ -796,6 +929,10 @@ static void note(const char* text) {
 
 /** The menu's A: open the item's screen, or do it there and then; without the range, say so. */
 static void selectItem(uint8_t item) {
+  if (item == ITEM_TURRET && !remoteOn()) {
+    openScreen(Screen::KNOB);
+    return;
+  }
   if (!remoteOn()) {
     note(bleConnected ? "open 360 RANGE, M5Stick trigger" : "connect the phone's 360 RANGE");
     return;
@@ -815,6 +952,7 @@ static void selectItem(uint8_t item) {
       openScreen(Screen::ZERO);
       break;
     case ITEM_SHOOT:   openScreen(Screen::SHOOT); break;
+    case ITEM_TURRET:  openScreen(Screen::TURRET); break;
     case ITEM_MOVE:    openScreen(Screen::MOVE); break;
     case ITEM_TURN:    openScreen(Screen::TURN); break;
     case ITEM_CIRCLE:  openScreen(Screen::CIRCLE); break;
@@ -827,6 +965,8 @@ static void selectItem(uint8_t item) {
   }
 }
 
+static void centreKnob();
+
 /** One loop's buttons, for the screen on show; true when the screen needs drawing again. */
 static bool handleButtons(int64_t now) {
   bool redraw = false;
@@ -836,7 +976,11 @@ static bool handleButtons(int64_t now) {
     liveOn = false;
     statusDirty = true;
   }
-  if (screen != Screen::MENU && !remoteOn()) {
+  if (turretShown && !bleConnected) {  // the phone says it again when it is back
+    showTurret(false);
+    redraw = true;
+  }
+  if (screen != Screen::MENU && screen != Screen::KNOB && !remoteOn()) {
     openMenu(menuItem);
     redraw = true;
   }
@@ -856,7 +1000,9 @@ static bool handleButtons(int64_t now) {
     case Screen::MENU:
       // Every item, grey or not: with no phone, B still visibly moves.
       if (M5.BtnB.wasClicked()) {
-        menuItem = (uint8_t)((menuItem + 1) % MENU_ITEMS);
+        do {
+          menuItem = (uint8_t)((menuItem + 1) % MENU_ITEMS);
+        } while (!itemShown(menuItem));
         redraw = true;
       } else if (M5.BtnA.wasPressed()) {
         selectItem(menuItem);
@@ -870,6 +1016,29 @@ static bool handleButtons(int64_t now) {
         redraw = true;
       } else if (M5.BtnB.wasClicked()) {
         openMenu(menuItem);
+        redraw = true;
+      }
+      break;
+    case Screen::TURRET:
+      if (M5.BtnB.wasClicked()) {
+        turretDir = (uint8_t)(turretDir ^ 1);
+        liveDirty = true;
+        redraw = true;
+      }
+      // Always one click a step, however long A is held: each is heard, and none is skipped.
+      stepWhileHeld(now, clickTurret, 1, NUDGE_REPEAT_US);
+      break;
+    case Screen::KNOB:
+      if (M5.BtnA.wasPressed()) {
+        knobCount = 0;
+        redraw = true;
+      } else if (M5.BtnB.wasClicked()) {
+        if (knobHalf) knobReverse = !knobReverse;
+        knobHalf = !knobHalf;
+        prefs.putBool("knobHalf", knobHalf);
+        prefs.putBool("knobRev", knobReverse);
+        knobCount = 0;
+        centreKnob();
         redraw = true;
       }
       break;
@@ -996,7 +1165,7 @@ static bool    triggerDown = false;     // the debounced state
 static int64_t triggerSinceUs = 0;      // when triggerRaw last changed
 
 /**
- * The Grove trigger: a shot on the debounced press, whatever screen is on show, for as long as the
+ * The wired trigger: a shot on the debounced press, whatever screen is on show, for as long as the
  * range listens; without it, a note says so. True when the screen needs drawing again.
  */
 static bool pollTrigger(int64_t now) {
@@ -1017,6 +1186,76 @@ static bool pollTrigger(int64_t now) {
     note(bleConnected ? "open 360 RANGE, M5Stick trigger" : "connect the phone's 360 RANGE");
   }
   return true;
+}
+
+// ------------------------------------------------------------------ the turret knob (4.2)
+
+/** The contacts' state as a step of their cycle, 0 to 3: both open, A closed, both closed, B closed. */
+static int32_t IRAM_ATTR knobPhase() {
+  const bool a = gpio_get_level((gpio_num_t)KNOB_PIN_A) == 0;
+  const bool b = gpio_get_level((gpio_num_t)KNOB_PIN_B) == 0;
+  return a ? (b ? 2 : 1) : (b ? 3 : 0);
+}
+
+/**
+ * Either contact changed. An interrupt, since drawing the screen takes longer than a fast click. A bouncing
+ * contact goes one step there and back, so it adds up to nothing.
+ */
+static void IRAM_ATTR onKnobChange() {
+  static int32_t way = 1;                  // the last step's, for the rare change that skips one
+  const int32_t step = (knobPhase() - knobPlace) & 3;
+  if (step == 0) return;
+  if (step != 2) way = step == 1 ? 1 : -1;
+  knobPlace = knobPlace + (step == 2 ? 2 * way : way);
+}
+
+/** The knob rests in a click now: the nearest place one can be, both contacts open (or, the 30 kind, closed). */
+static void centreKnob() {
+  const int32_t place = knobPlace;
+  const int32_t size = knobHalf ? 2 : 4;
+  knobCentre = (place + size / 2) & ~(size - 1);
+}
+
+/**
+ * The knob's clicks since the last loop, sent to the phone's turret whatever screen is on show, for as long
+ * as the phone plays with it; at any other time they are only counted. True when the screen needs drawing.
+ */
+static bool pollKnob(int64_t now) {
+  // A click counts just before its resting place: some EC11s rest right on a contact's edge, and may stop
+  // one change short of it. Going back takes as much again, so resting there never counts twice.
+  const int32_t size = knobHalf ? 2 : 4;
+  const int32_t enough = knobHalf ? 2 : 3;
+  const int32_t place = knobPlace;
+  int16_t clicks = 0;
+  while (place - knobCentre >= enough) {
+    knobCentre += size;
+    ++clicks;
+  }
+  while (place - knobCentre <= -enough) {
+    knobCentre -= size;
+    --clicks;
+  }
+  if (clicks == 0) return false;
+  if (knobReverse) clicks = -clicks;       // + = up from here on
+  knobCount += clicks;
+  markUsed();
+  if (remoteOn() && turretShown) {
+    liveTurret += clicks;
+    turretDir = clicks > 0 ? 1 : 0;        // TURRET's screen shows the way it last went
+  }
+  return (screen == Screen::TURRET || screen == Screen::KNOB) && now - lastDrawUs >= KNOB_DRAW_US;
+}
+
+static void setupKnob() {
+  knobHalf = prefs.getBool("knobHalf", false);
+  knobReverse = prefs.getBool("knobRev", false);
+  pinMode(KNOB_PIN_A, INPUT_PULLUP);
+  pinMode(KNOB_PIN_B, INPUT_PULLUP);
+  delay(2);                                // the pull-ups take a moment to lift the wires
+  knobPlace = knobPhase();
+  centreKnob();
+  attachInterrupt(digitalPinToInterrupt(KNOB_PIN_A), onKnobChange, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(KNOB_PIN_B), onKnobChange, CHANGE);
 }
 
 // ------------------------------------------------------------------ Arduino
@@ -1040,6 +1279,8 @@ void setup() {
   M5.Display.fillScreen(TFT_BLACK);
   M5.BtnB.setHoldThresh(B_HOLD_MS);  // A is only ever pressed, never held for a meaning of its own
   for (uint8_t pin : TRIGGER_PINS) pinMode(pin, INPUT_PULLUP);   // after M5.begin(), so nothing resets them
+
+  setupKnob();
 
   canvas.setColorDepth(16);
   spriteOk = canvas.createSprite(M5.Display.width(), M5.Display.height()) != nullptr;
@@ -1067,6 +1308,7 @@ void loop() {
   bool redraw = false;
   if (pollPower(now, redraw) && handleButtons(now)) redraw = true;
   if (pollTrigger(now)) redraw = true;
+  if (pollKnob(now)) redraw = true;
 
   handleSerial();
   handleBle();
