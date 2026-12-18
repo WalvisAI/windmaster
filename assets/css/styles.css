@@ -131,15 +131,15 @@ code { font-size: .85em; word-break: break-all; background: var(--surface-2); bo
 .store-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---- Hero ---- */
-.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: min(760px, calc(100vh - 72px)); }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 72px max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad))); }
+.hero { display: block; }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px 64px; align-items: end; max-width: var(--maxw); margin: 0 auto; padding: 64px var(--pad) 52px; }
 .hero-copy h1 { margin: 0; }
-.hero-tagline { margin: 32px 0 0; font-size: 20px; line-height: 1.55; max-width: 470px; color: var(--text-dim); }
-.hero .store-row { margin-top: 40px; }
+.hero-tagline { margin: 0; font-size: 20px; line-height: 1.55; max-width: 470px; color: var(--text-dim); }
+.hero .store-row { margin-top: 32px; }
 .hero-meta { margin: 20px 0 0; font-size: 15px; color: var(--text-mute); }
-.hero-media { position: relative; min-height: 420px; margin: 0; background: var(--surface); }
-.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-media figcaption { position: absolute; left: 24px; bottom: 20px; margin: 0; padding: 6px 10px; font-size: 14px; color: var(--text-dim); background: var(--bg); }
+.hero-media { position: relative; margin: 0; background: var(--surface); }
+.hero-media img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; object-position: 50% 40%; }
+.hero-media figcaption { position: absolute; left: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad))); bottom: 20px; margin: 0; padding: 6px 10px; font-size: 14px; color: var(--text-dim); background: var(--bg); }
 
 .stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 28px; padding-bottom: 28px; }
@@ -239,6 +239,11 @@ code { font-size: .85em; word-break: break-all; background: var(--surface-2); bo
 .mode-fig p { margin: 0; font-size: 16px; color: var(--text-mute); }
 .mode-wide { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--border); font-size: 18px; color: var(--text-dim); }
 .mode-wide b { font-family: var(--font-display); font-size: 22px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.mode-scope { margin: 64px 0 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.mode-scope img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
+.mode-scope figcaption { margin: 0; }
+.mode-scope h3 { margin: 0 0 12px; font-size: 34px; }
+.mode-scope p { margin: 0 0 28px; font-size: 17px; color: var(--text-mute); max-width: 460px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .chip { font-size: 14px; color: var(--text-dim); border: 1px solid var(--border-strong); padding: 4px 12px; }
 
@@ -430,9 +435,9 @@ code { font-size: .85em; word-break: break-all; background: var(--surface-2); bo
   .nav-tools { margin-left: auto; }
 }
 @media (max-width: 980px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero-copy { padding: 56px var(--pad) 48px; }
-  .hero-media { min-height: 380px; }
+  .hero-copy { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .mode-scope { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 48px; }
+  .hero-copy { padding: 56px var(--pad) 40px; }
   .stats-row, .tools, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter-head, .reticle-band, .reticles, .wind-split, .free, .two-col, .contact-grid, .firmware { grid-template-columns: minmax(0, 1fr); }
   .charts, .modes, .meters, .kit, .grid-3, .catalog { grid-template-columns: minmax(0, 1fr); }
@@ -453,6 +458,7 @@ code { font-size: .85em; word-break: break-all; background: var(--surface-2); bo
   .stats-row, .tools, .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v360-hero { min-height: 520px; }
+  .hero-media figcaption { position: static; padding: 10px var(--pad) 0; background: none; }
   .v360-box { padding: 28px; }
   .diy-photos { grid-template-columns: 1fr; grid-template-areas: none; grid-auto-rows: auto; }
   .diy-photo { grid-area: auto !important; aspect-ratio: 4 / 3; }
