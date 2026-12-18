@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How the ballistics work — WindMaster</title>
+  <title>How the ballistics work: WindMaster</title>
   <meta name="description" content="Inside WindMaster's ballistics engine: a time-stepped GA drag simulation for diabolo pellets, validated against professional ballistic calculators. Wind zones, inclined fire, real atmosphere, SFP/FFP reticles.">
   <meta name="theme-color" content="#0d0e0c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -61,8 +61,8 @@
     <span class="kicker" data-en="Under the hood" data-es="Por dentro">Under the hood</span>
     <h1 class="lang-en">How the ballistics engine works</h1>
     <h1 class="lang-es">Cómo funciona el motor balístico</h1>
-    <p class="lang-en" style="color:var(--text-dim);font-size:1.1rem">No black box. WindMaster runs its own time-stepped simulation of the pellet in flight — the same physics that drives every game shot and every table in the app.</p>
-    <p class="lang-es" style="color:var(--text-dim);font-size:1.1rem">Sin caja negra. WindMaster ejecuta su propia simulación por pasos de tiempo del balín en vuelo — la misma física que mueve cada disparo del juego y cada tabla de la app.</p>
+    <p class="lang-en" style="color:var(--text-dim);font-size:1.1rem">No black box. WindMaster runs its own time-stepped simulation of the pellet in flight: the same physics that drives every game shot and every table in the app.</p>
+    <p class="lang-es" style="color:var(--text-dim);font-size:1.1rem">Sin caja negra. WindMaster ejecuta su propia simulación por pasos de tiempo del balín en vuelo: la misma física que mueve cada disparo del juego y cada tabla de la app.</p>
   </div>
 </section>
 
@@ -73,12 +73,12 @@
       <span class="kicker" data-en="The model" data-es="El modelo">The model</span>
       <h2 class="lang-en">A GA drag model, built for pellets</h2>
       <h2 class="lang-es">Un modelo de resistencia GA, hecho para balines</h2>
-      <p class="lang-en">A pellet's ballistic coefficient (BC) is a single number for how well it holds velocity. The drag <em>function</em> is the shape of how air resistance changes with speed. WindMaster uses the <strong>GA</strong> curve, tuned for wasp-waisted diabolo pellets — its characteristic subsonic dip (a drag minimum around Mach 0.5–0.6) is exactly why the rifle-bullet G1 curve is wrong for airguns. Pellets live deep in the subsonic range, so only the low end of the curve is ever used. G1 is available too, for slugs.</p>
-      <p class="lang-es">El coeficiente balístico (BC) de un balín es un único número de cómo conserva la velocidad. La <em>función</em> de resistencia es la forma en que el rozamiento cambia con la velocidad. WindMaster usa la curva <strong>GA</strong>, ajustada a los diábolos de cintura de avispa — su característico valle subsónico (un mínimo de resistencia hacia Mach 0,5–0,6) es justo por lo que la curva G1 de bala de rifle no sirve para el aire comprimido. Los balines viven muy en subsónico, así que solo se usa la parte baja de la curva. G1 también está disponible, para slugs.</p>
+      <p class="lang-en">A pellet's ballistic coefficient (BC) is a single number for how well it holds velocity. The drag <em>function</em> is the shape of how air resistance changes with speed. WindMaster uses the <strong>GA</strong> curve, tuned for wasp-waisted diabolo pellets. Its characteristic subsonic dip (a drag minimum around Mach 0.5–0.6) is exactly why the rifle-bullet G1 curve is wrong for airguns. Pellets live deep in the subsonic range, so only the low end of the curve is ever used. G1 is available too, for slugs.</p>
+      <p class="lang-es">El coeficiente balístico (BC) de un balín es un único número de cómo conserva la velocidad. La <em>función</em> de resistencia es la forma en que el rozamiento cambia con la velocidad. WindMaster usa la curva <strong>GA</strong>, ajustada a los diábolos de cintura de avispa. Su característico valle subsónico (un mínimo de resistencia hacia Mach 0,5–0,6) es justo por lo que la curva G1 de bala de rifle no sirve para el aire comprimido. Los balines viven muy en subsónico, así que solo se usa la parte baja de la curva. G1 también está disponible, para slugs.</p>
     </div>
     <div class="chart-card">
       <h3 class="lang-en">Drag coefficient: GA vs G1</h3><h3 class="lang-es">Coeficiente de resistencia: GA vs G1</h3>
-      <div class="chart-sub"><span class="lang-en">Cd against Mach number — pellets sit in the shaded band</span><span class="lang-es">Cd frente al número de Mach — los balines están en la banda sombreada</span></div>
+      <div class="chart-sub"><span class="lang-en">Cd against Mach number: pellets sit in the shaded band</span><span class="lang-es">Cd frente al número de Mach: los balines están en la banda sombreada</span></div>
       <div class="chart-legend"><span class="lg"><span class="sw" style="background:var(--series-1)"></span>GA</span><span class="lg"><span class="sw" style="background:var(--series-2)"></span>G1</span></div>
       <div class="chart-holder" data-chart="drag"></div>
     </div>
@@ -100,8 +100,8 @@
       </div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
         <h3 class="lang-en">Zero solved exactly</h3><h3 class="lang-es">Cero resuelto con exactitud</h3>
-        <p class="lang-en">The barrel angle that crosses your line of sight at the zero range is found by bisection — not assumed — so scope height and zero distance are honoured precisely.</p>
-        <p class="lang-es">El ángulo de cañón que cruza tu línea de mira a la distancia de cero se halla por bisección — no se asume — así se respetan con precisión la altura del visor y la distancia de cero.</p>
+        <p class="lang-en">The barrel angle that crosses your line of sight at the zero range is found by bisection, not assumed, so scope height and zero distance are honoured precisely.</p>
+        <p class="lang-es">El ángulo de cañón que cruza tu línea de mira a la distancia de cero se halla por bisección, no se asume, así se respetan con precisión la altura del visor y la distancia de cero.</p>
       </div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3 class="lang-en">Validated against pro calculators</h3><h3 class="lang-es">Contrastado con calculadoras pro</h3>
@@ -118,8 +118,8 @@
     <div class="section-head">
       <span class="kicker" data-en="The output" data-es="El resultado">The output</span>
       <h2 class="lang-en">What it predicts</h2><h2 class="lang-es">Qué predice</h2>
-      <p class="lang-en">For every range: drop, wind drift, time of flight and remaining velocity — turned into holdover in mil or MOA, or clicks on the turret.</p>
-      <p class="lang-es">Para cada distancia: caída, deriva del viento, tiempo de vuelo y velocidad remanente — convertidos en holdover en mil o MOA, o clics en la torreta.</p>
+      <p class="lang-en">For every range: drop, wind drift, time of flight and remaining velocity, turned into holdover in mil or MOA, or clicks on the turret.</p>
+      <p class="lang-es">Para cada distancia: caída, deriva del viento, tiempo de vuelo y velocidad remanente, convertidos en holdover en mil o MOA, o clics en la torreta.</p>
     </div>
     <div class="grid grid-3">
       <div class="chart-card">
@@ -130,13 +130,13 @@
       </div>
       <div class="chart-card">
         <h3 class="lang-en">Wind drift</h3><h3 class="lang-es">Deriva del viento</h3>
-        <div class="chart-sub"><span class="lang-en">10 km/h crosswind — light vs heavy pellet</span><span class="lang-es">Viento cruzado 10 km/h — balín ligero vs pesado</span></div>
+        <div class="chart-sub"><span class="lang-en">10 km/h crosswind: light vs heavy pellet</span><span class="lang-es">Viento cruzado 10 km/h: balín ligero vs pesado</span></div>
         <div class="chart-legend"><span class="lg"><span class="sw" style="background:var(--series-1)"></span>.177 · 8.4 gr</span><span class="lg"><span class="sw" style="background:var(--series-2)"></span>.22 · 18 gr</span></div>
         <div class="chart-holder" data-chart="wind"></div>
       </div>
       <div class="chart-card">
         <h3 class="lang-en">Velocity retention</h3><h3 class="lang-es">Retención de velocidad</h3>
-        <div class="chart-sub"><span class="lang-en">.177 8.4 gr — energy 15.5 J → ~8.7 J at 50 m</span><span class="lang-es">.177 8,4 gr — energía 15,5 J → ~8,7 J a 50 m</span></div>
+        <div class="chart-sub"><span class="lang-en">.177 8.4 gr: energy 15.5 J → ~8.7 J at 50 m</span><span class="lang-es">.177 8,4 gr: energía 15,5 J → ~8,7 J a 50 m</span></div>
         <div class="chart-legend"><span class="lg"><span class="sw" style="background:var(--series-1)"></span><span data-en="velocity (m/s)" data-es="velocidad (m/s)">velocity (m/s)</span></span></div>
         <div class="chart-holder" data-chart="velocity"></div>
       </div>
@@ -144,7 +144,7 @@
     <p class="chart-note" style="text-align:center;margin-top:16px"><span class="lang-en">Charts above are illustrative curves in realistic ranges; your exact figures come from your profile in the app.</span><span class="lang-es">Los gráficos de arriba son curvas ilustrativas en rangos realistas; tus cifras exactas salen de tu perfil en la app.</span></p>
     <figure class="shot-wide">
       <img src="assets/img/screens/ballistic-graph.jpg" alt="WindMaster Field Calibration graph: fitted elevation curve against your measured clicks" loading="lazy">
-      <figcaption><span class="lang-en">The real in-app Field Calibration graph — your measured drops fitted to the curve.</span><span class="lang-es">El gráfico real de Calibración de Campo en la app — tus caídas medidas ajustadas a la curva.</span></figcaption>
+      <figcaption><span class="lang-en">The real in-app Field Calibration graph: your measured drops fitted to the curve.</span><span class="lang-es">El gráfico real de Calibración de Campo en la app: tus caídas medidas ajustadas a la curva.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -193,8 +193,8 @@
       <span class="kicker" data-en="Wind" data-es="Viento">Wind</span>
       <h2 class="lang-en">Wind that changes down the lane</h2>
       <h2 class="lang-es">Viento que cambia a lo largo del carril</h2>
-      <p class="lang-en">Wind is a speed and a meteorological "from" direction. A pure crosswind pushes the pellet sideways; a head or tailwind subtly changes drop and time of flight. <strong>Wind Areas</strong> goes further: split the distance to the target into bands, each with its own wind, and the engine runs one continuous flight while swapping the wind as the pellet crosses each boundary — so velocity and spin carry across. You can even drop in obstacles: a solid <em>wall</em> gives dead air behind it, a <em>tree</em> lets part of the wind through.</p>
-      <p class="lang-es">El viento es una velocidad y una dirección meteorológica de "procedencia". Un viento cruzado puro empuja el balín de lado; un viento de frente o de cola cambia sutilmente la caída y el tiempo de vuelo. <strong>Áreas de viento</strong> va más allá: divide la distancia al blanco en tramos, cada uno con su viento, y el motor ejecuta un único vuelo continuo cambiando el viento cuando el balín cruza cada frontera — así la velocidad y el giro se conservan. Incluso puedes añadir obstáculos: un <em>muro</em> sólido deja aire muerto detrás, un <em>árbol</em> deja pasar parte del viento.</p>
+      <p class="lang-en">Wind is a speed and a meteorological "from" direction. A pure crosswind pushes the pellet sideways; a head or tailwind subtly changes drop and time of flight. <strong>Wind Areas</strong> goes further: split the distance to the target into bands, each with its own wind, and the engine runs one continuous flight while swapping the wind as the pellet crosses each boundary, so velocity and spin carry across. You can even drop in obstacles: a solid <em>wall</em> gives dead air behind it, a <em>tree</em> lets part of the wind through.</p>
+      <p class="lang-es">El viento es una velocidad y una dirección meteorológica de "procedencia". Un viento cruzado puro empuja el balín de lado; un viento de frente o de cola cambia sutilmente la caída y el tiempo de vuelo. <strong>Áreas de viento</strong> va más allá: divide la distancia al blanco en tramos, cada uno con su viento, y el motor ejecuta un único vuelo continuo cambiando el viento cuando el balín cruza cada frontera, así que la velocidad y el giro se conservan. Incluso puedes añadir obstáculos: un <em>muro</em> sólido deja aire muerto detrás, un <em>árbol</em> deja pasar parte del viento.</p>
     </div>
   </div>
 </section>
@@ -207,15 +207,15 @@
         <span class="mode-badge" data-en="Inclined fire" data-es="Tiro inclinado">Inclined fire</span>
         <h3 class="lang-en">Real slope maths, not the cosine rule</h3>
         <h3 class="lang-es">Matemática real de pendiente, no la regla del coseno</h3>
-        <p class="lang-en">Uphill and downhill shots are solved by re-running the whole trajectory in the sight-line frame, splitting gravity into components along and across the slope. It's symmetric for up and down, and far more honest than simply multiplying range by the cosine of the angle — which is why the app can teach you the real correction for an angled HFT target.</p>
-        <p class="lang-es">Los tiros cuesta arriba y cuesta abajo se resuelven volviendo a calcular toda la trayectoria en el marco de la línea de mira, descomponiendo la gravedad en componentes a lo largo y a través de la pendiente. Es simétrico arriba y abajo, y mucho más honesto que multiplicar la distancia por el coseno del ángulo — por eso la app te enseña la corrección real para un blanco HFT inclinado.</p>
+        <p class="lang-en">Uphill and downhill shots are solved by re-running the whole trajectory in the sight-line frame, splitting gravity into components along and across the slope. It's symmetric for up and down, and far more honest than simply multiplying range by the cosine of the angle, which is why the app can teach you the real correction for an angled HFT target.</p>
+        <p class="lang-es">Los tiros cuesta arriba y cuesta abajo se resuelven volviendo a calcular toda la trayectoria en el marco de la línea de mira, descomponiendo la gravedad en componentes a lo largo y a través de la pendiente. Es simétrico arriba y abajo, y mucho más honesto que multiplicar la distancia por el coseno del ángulo; por eso la app te enseña la corrección real para un blanco HFT inclinado.</p>
       </div>
       <div class="card">
         <span class="mode-badge" data-en="Atmosphere" data-es="Atmósfera">Atmosphere</span>
         <h3 class="lang-en">The air is modelled, not ignored</h3>
         <h3 class="lang-es">El aire se modela, no se ignora</h3>
-        <p class="lang-en">Air density comes from temperature, altitude, sea-level pressure and humidity; the speed of sound shifts with temperature. Because Mach — and therefore drag — depends on both, a cold morning at altitude gives a different curve to a warm day at sea level. Spin drift and gyroscopic stability (Miller's rule) are modelled too, as fine refinements rather than headline effects.</p>
-        <p class="lang-es">La densidad del aire sale de la temperatura, la altitud, la presión a nivel del mar y la humedad; la velocidad del sonido cambia con la temperatura. Como el Mach — y por tanto la resistencia — depende de ambos, una mañana fría en altura da una curva distinta a un día cálido a nivel del mar. La deriva por giro y la estabilidad giroscópica (regla de Miller) también se modelan, como refinamientos finos más que como efectos protagonistas.</p>
+        <p class="lang-en">Air density comes from temperature, altitude, sea-level pressure and humidity; the speed of sound shifts with temperature. Because Mach, and therefore drag, depends on both, a cold morning at altitude gives a different curve to a warm day at sea level. Spin drift and gyroscopic stability (Miller's rule) are modelled too, as fine refinements rather than headline effects.</p>
+        <p class="lang-es">La densidad del aire sale de la temperatura, la altitud, la presión a nivel del mar y la humedad; la velocidad del sonido cambia con la temperatura. Como el Mach, y por tanto la resistencia, depende de ambos, una mañana fría en altura da una curva distinta a un día cálido a nivel del mar. La deriva por giro y la estabilidad giroscópica (regla de Miller) también se modelan, como refinamientos finos más que como efectos protagonistas.</p>
       </div>
     </div>
   </div>
@@ -231,7 +231,7 @@
     </div>
     <div class="callout" style="margin-bottom:20px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
-      <p><span class="lang-en"><strong>Second focal plane (SFP)</strong> reticles keep a fixed size while the image zooms, so a mark's real value scales with magnification — the app tracks each scope's calibration power so subtensions stay true. <strong>First focal plane (FFP)</strong> reticles scale with zoom, so subtensions are always correct. Both are handled, in mil and MOA.</span><span class="lang-es"><strong>Las retículas de segundo plano focal (SFP)</strong> mantienen un tamaño fijo mientras la imagen hace zoom, así que el valor real de una marca escala con el aumento — la app sigue la potencia de calibración de cada visor para que las subtensiones sigan siendo ciertas. <strong>Las de primer plano focal (FFP)</strong> escalan con el zoom, así que las subtensiones siempre son correctas. Ambas se tratan, en mil y MOA.</span></p>
+      <p><span class="lang-en"><strong>Second focal plane (SFP)</strong> reticles keep a fixed size while the image zooms, so a mark's real value scales with magnification. The app tracks each scope's calibration power so subtensions stay true. <strong>First focal plane (FFP)</strong> reticles scale with zoom, so subtensions are always correct. Both are handled, in mil and MOA.</span><span class="lang-es"><strong>Las retículas de segundo plano focal (SFP)</strong> mantienen un tamaño fijo mientras la imagen hace zoom, así que el valor real de una marca escala con el aumento. La app sigue la potencia de calibración de cada visor para que las subtensiones sigan siendo ciertas. <strong>Las de primer plano focal (FFP)</strong> escalan con el zoom, así que las subtensiones siempre son correctas. Ambas se tratan, en mil y MOA.</span></p>
     </div>
     <div class="grid grid-4">
       <div class="card" style="text-align:center"><div class="scope-count" style="justify-content:center;margin:0"><div><div class="n">41</div><div class="l" data-en="real reticles" data-es="retículas reales">real reticles</div></div></div></div>
