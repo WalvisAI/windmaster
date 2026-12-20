@@ -1,6 +1,6 @@
 {
   "_comment": "Wind Master in-app feed (logo tap -> News / Supporters / Thanks). Two byte-identical copies exist, so this file reads the same in both: app/src/main/assets/news.json in the app repo is the offline seed shipped in the APK, and app/news.json in the WalvisAI/windmaster website repo is the live feed the app fetches every 6 h. To publish an update WITHOUT an app release, edit either copy, bump 'updated', copy it over the other one, and push the website repo. On the device 'updated' is compared as a plain string and the later one wins, with ties going to the cached remote copy — so ALWAYS bump it to something that sorts later than the copy already out there. A second edit on the same day must therefore add a time ('2026-08-10T15:16' sorts after '2026-08-10' and before '2026-08-11'); leaving the date alone makes the cached copy win the tie and the change never appears. A fetch that fails silently keeps whatever the app already had.",
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "features": { "scopeWindow": true },
 
   "_newsNote": "'kind' is 'app' (a feature), 'hw' (a meter or other hardware) or 'partner'. 'logo' names a bundled drawable and is optional — see _supportersNote. 'link.url' may be a plain string or an {en,es} pair when each language has its own page. 'new': true draws a second NEW badge beside the kind. It is editorial, not derived from the date, and nothing on the device expires it — clear it by hand once the entry stops being the newest thing. Builds from before 2026-08-31 do not know the key and simply draw the entry without the badge, so publishing it ahead of a release costs nothing.",
@@ -16,8 +16,8 @@
         "es": "Una carabina hecha solo para WindMaster"
       },
       "body": {
-        "en": "Fixing a phone to your own rifle for 360 VIEW can be tricky, and not every rifle makes it easy. Naim Kesepara, a mechanical designer from Turkey, is working on a solution: a custom 3D-printed rifle made to play WindMaster directly, with the phone and the trigger built in. His first prototype already works. Take a look at his website. I will keep you posted as he makes progress.",
-        "es": "Fijar el móvil a tu propia carabina para usar la VISTA 360 puede ser complicado, y no todas lo ponen fácil. Naim Kesepara, diseñador mecánico de Turquía, está trabajando en una solución: una carabina a medida impresa en 3D para jugar a WindMaster directamente, con el móvil y el gatillo integrados. Su primer prototipo ya funciona. Échale un vistazo a su web. Os iré contando sus avances."
+        "en": "Fixing a phone to your own rifle for 360° VIEW can be tricky, and not every rifle makes it easy. Naim Kesepara, a mechanical designer from Turkey, is working on a solution: a custom 3D-printed rifle made to play WindMaster directly, with the phone and the trigger built in. His first prototype already works. Take a look at his website. I will keep you posted as he makes progress.",
+        "es": "Fijar el móvil a tu propia carabina para usar la VISTA 360° puede ser complicado, y no todas lo ponen fácil. Naim Kesepara, diseñador mecánico de Turquía, está trabajando en una solución: una carabina a medida impresa en 3D para jugar a WindMaster directamente, con el móvil y el gatillo integrados. Su primer prototipo ya funciona. Échale un vistazo a su web. Os iré contando sus avances."
       },
       "link": {
         "url": "https://www.naimdesigner.com.tr/en",
@@ -30,8 +30,8 @@
       "kind": "app",
       "new": true,
       "title": {
-        "en": "360 VIEW: your real rifle on a virtual range",
-        "es": "VISTA 360: tu carabina real en un campo virtual"
+        "en": "360° VIEW: your real rifle on a virtual range",
+        "es": "VISTA 360°: tu carabina real en un campo virtual"
       },
       "body": {
         "en": "A new project that takes a bit of DIY, for the handiest among you. Once it is built, it gives you the best training and entertainment you can have at home. Clamp a phone in front of your scope, add a close-up lens so the scope focuses on the screen, and shoot a full 360° range with your own rifle.",
